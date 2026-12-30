@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_sleep">Сон</string>
+    <string name="audio_sleep_timer">Таймер сна</string>
+    <string name="audio_sleep_message">Через сколько минут остановить воспроизведение?</string>
+    <string name="audio_sleep_message_active">Остановка примерно через %1$d мин. Введите другое значение, чтобы изменить.</string>
+    <string name="audio_sleep_hint">Минуты (1–1440)</string>
+    <string name="audio_sleep_turn_off">Отключить</string>
+    <string name="audio_sleep_invalid">Введите целое число от 1 до 1440</string>
+    <string name="audio_sleep_not_active">Воспроизведение не активно</string>
+    <string name="audio_sleep_desc_off">Таймер сна</string>
+    <string name="audio_sleep_desc_on">Таймер сна, осталось около %1$d мин. Нажмите, чтобы изменить или отключить</string>
+</resources>

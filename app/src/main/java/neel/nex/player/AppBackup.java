@@ -34,6 +34,7 @@ final class AppBackup {
     static {
         String word = "[A-Za-z0-9_-]{1,32}";
         SETTINGS.put(Prefs.KEY_THEME, "white|dark|dimm|system");
+        SETTINGS.put(Prefs.KEY_APP_LANGUAGE, "system|en|ru");
         SETTINGS.put(Prefs.KEY_HW, "full|decoding|auto|disabled");
         SETTINGS.put(Prefs.KEY_AUDIO, "audiotrack|opensles");
         SETTINGS.put(Prefs.KEY_NET_CACHING, "[0-9]{1,5}");

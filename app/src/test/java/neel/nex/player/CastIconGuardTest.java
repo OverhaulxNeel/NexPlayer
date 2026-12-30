@@ -124,7 +124,9 @@ public class CastIconGuardTest {
         String screen = host("CastScreen.java");
         assertTrue(screen.contains("cast-last-error.txt"));
         assertTrue(screen.contains("setTextIsSelectable(true)"));
-        assertTrue(screen.contains("Copy last error"));
+        assertTrue(screen.contains("R.string.cast_copy_last_error"));
+        assertTrue(read("app/src/main/res/values/strings_extra.xml")
+                .contains(">Copy last error<"));
         // Controller: long-press copies the error, dim
         // timer cancelled while an error is shown.
         String mode = host("PlayerCastMode.java");

@@ -64,7 +64,7 @@ final class CastDialogs {
         LinearLayout header = new LinearLayout(a);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.addView(CastUi.text(a, "Displays", 18, p.text, true),
+        header.addView(CastUi.text(a, a.getString(R.string.cast_displays_title), 18, p.text, true),
                 CastUi.weight());
         TextView close = CastUi.text(a, "\u2715", 16, p.secondary,
                 false);
@@ -74,9 +74,7 @@ final class CastDialogs {
         col.addView(header, CastUi.full());
 
         TextView hint = CastUi.text(a,
-                "Pick a TV, then play a file normally (or use "
-                        + "Send to TV) — it plays on the TV "
-                        + "instead of this phone.",
+                a.getString(R.string.cast_displays_hint),
                 13, p.secondary, false);
         hint.setPadding(0, CastUi.dp(a, 4), 0, CastUi.dp(a, 6));
         col.addView(hint, CastUi.full());
@@ -90,12 +88,12 @@ final class CastDialogs {
         // Open controller: back to the live cast screen
         // without reloading the file (Neel, 24 Dec).
         TextView controller = CastUi.primary(a, p,
-                "Open controller");
+                a.getString(R.string.cast_open_controller));
         LinearLayout.LayoutParams clp = CastUi.full();
         clp.topMargin = CastUi.dp(a, 14);
         controller.setLayoutParams(clp);
         col.addView(controller);
-        TextView disconnect = CastUi.primary(a, p, "DISCONNECT");
+        TextView disconnect = CastUi.primary(a, p, a.getString(R.string.cast_disconnect_upper));
         LinearLayout.LayoutParams dlp = CastUi.full();
         dlp.topMargin = CastUi.dp(a, 14);
         disconnect.setLayoutParams(dlp);
@@ -159,8 +157,8 @@ final class CastDialogs {
             list.removeAllViews();
             if (devices.isEmpty()) {
                 TextView empty = CastUi.text(a, searching
-                        ? "Searching for TVs on this Wi-Fi…"
-                        : CastUtil.NO_DEVICE_GUIDE,
+                        ? a.getString(R.string.cast_searching_wifi)
+                        : a.getString(R.string.cast_no_device_guide),
                         14, p.secondary, false);
                 empty.setPadding(0, CastUi.dp(a, 8), 0, CastUi.dp(a, 12));
                 list.addView(empty);
@@ -179,7 +177,7 @@ final class CastDialogs {
                 String type = CastUtil.nz(d.type).isEmpty()
                         ? "Chromecast" : d.type;
                 String subtitle = isSelected
-                        ? type + " \u00b7 " + stateWord(mod)
+                        ? type + " \u00b7 " + stateWord(a, mod)
                         : type;
                 LinearLayout row = CastUi.row(a, p, list, d.name,
                         subtitle, trailing);
@@ -193,7 +191,8 @@ final class CastDialogs {
                 list.addView(CastUi.hairline(a, p));
             }
             LinearLayout search = CastUi.row(a, p, list,
-                    searching ? "Searching…" : "Search again", null, null);
+                    searching ? a.getString(R.string.cast_searching)
+                            : a.getString(R.string.cast_search_again), null, null);
             search.setClickable(true);
             search.setOnClickListener(v -> mod.discover(a));
         };
@@ -216,19 +215,19 @@ final class CastDialogs {
         return true;
     }
 
-    private static String stateWord(CastHostState mod) {
+    private static String stateWord(Activity a, CastHostState mod) {
         if (mod.selecting
                 && !CastUtil.isSelectedPlus(mod.playerState()))
-            return "Connecting…";
+            return a.getString(R.string.cast_state_connecting);
         switch (mod.playerState()) {
-            case "loading": return "Connecting…";
-            case "buffering": return "Buffering…";
-            case "playing": return "Playing";
-            case "paused": return "Paused";
-            case "ended": return "Finished";
-            case "error": return "Error";
-            case "device-lost": return "Disconnected";
-            default: return "Connected";
+            case "loading": return a.getString(R.string.cast_state_connecting);
+            case "buffering": return a.getString(R.string.cast_state_buffering);
+            case "playing": return a.getString(R.string.cast_state_playing);
+            case "paused": return a.getString(R.string.cast_state_paused);
+            case "ended": return a.getString(R.string.cast_state_finished);
+            case "error": return a.getString(R.string.cast_state_error);
+            case "device-lost": return a.getString(R.string.cast_state_disconnected);
+            default: return a.getString(R.string.cast_state_connected);
         }
     }
 }

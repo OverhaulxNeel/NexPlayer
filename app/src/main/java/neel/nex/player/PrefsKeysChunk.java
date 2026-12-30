@@ -15,6 +15,7 @@ abstract class PrefsKeysChunk {
     protected static final String NAME = "nexplayer";
     public static final String KEY_FIRST_RUN = "first_run_done";
     public static final String KEY_THEME = "theme"; // 4.1: "white" (default), "dark", "dimm" or "system" (see Themes)
+    public static final String KEY_APP_LANGUAGE = "app_language"; // "system" (default), "en" or "ru" (see AppLanguage)
     public static final String KEY_APP_ICON = "app_icon"; // 7.0.0: stock (default) / simple / aurora choice (see AppIcons)
     public static final String KEY_HW = "hw";       // "full" (default), "decoding", "auto", "disabled"
     public static final String KEY_AUDIO = "audio"; // "audiotrack" (default, v7) or "opensles"

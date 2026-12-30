@@ -123,10 +123,9 @@ final class ItemMenu {
                         CastIconChunk.resource(connected,
                                 castSurface),
                         connected
-                                ? "Send to TV · "
-                                        + CastHostState.get()
-                                                .deviceName()
-                                : "Send to TV",
+                                ? a.getString(R.string.menu_send_to_tv_named,
+                                        CastHostState.get().deviceName())
+                                : a.getString(R.string.menu_send_to_tv),
                         false, () -> sendToTv(item));
                 // Thick supplied file: the sheet's accent
                 // tint must not recolour it, no backing disc.

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fileops_folder">Папка</string>
+    <string name="fileops_audio">Аудио</string>
+    <string name="fileops_left">Осталось %1$s</string>
+    <string name="fileops_unavailable">%1$s — недоступно. %2$s</string>
+    <string name="fileops_fav_added">Добавлено в избранное</string>
+    <string name="fileops_fav_removed">Убрано из избранного</string>
+    <string name="fileops_this_phone">этого телефона</string>
+    <string name="fileops_in_transfer">Этот объект сейчас копируется или перемещается. Дождитесь завершения и повторите попытку.</string>
+    <string name="fileops_in_transfer_note">Идёт копирование или перемещение</string>
+    <string name="fileops_share_truncated">Будут отправлены первые %1$d видео из этой папки.</string>
+
+    <string name="rename_no_permission">Для переименования NexPlayer нужен доступ к хранилищу. Разрешите его и нажмите «Переименовать» снова.</string>
+    <string name="rename_gone">Объект не найден — возможно, он был перемещён или удалён.</string>
+    <string name="rename_exists">В этой папке уже есть объект с именем «%1$s».</string>
+    <string name="rename_not_allowed_local">Android запретил переименование. Возможно, накопитель доступен только для чтения.</string>
+    <string name="rename_not_allowed_server">Сервер запретил переименование (нет прав на изменение этой папки).</string>
+    <string name="rename_in_use">Файл занят на сервере. Закройте его там и повторите попытку.</string>
+    <string name="rename_signin_rejected">Вход отклонён — не удалось переименовать объект.</string>
+    <string name="rename_failed">Не удалось переименовать: %1$s</string>
+    <string name="rename_signin_cancelled">Вход отменён — имя осталось прежним.</string>
+
+    <string name="signin_title">Вход на %1$s</string>
+    <string name="signin_message">Для подключения к этому серверу нужны имя пользователя и пароль.</string>
+    <string name="signin_username">Имя пользователя</string>
+    <string name="signin_password">Пароль</string>
+    <string name="signin_connect">Подключиться</string>
+    <string name="signin_guest">Гость</string>
+
+    <string name="sel_deleted_one">Удалено: %1$s</string>
+    <string name="sel_skipped_list">Пропущено: %1$s</string>
+    <string name="sel_skipped_one">Пропущено: %1$s</string>
+    <string name="sel_signin_needed_source">Требуется вход на исходный сервер.</string>
+    <string name="move_original_changed">Файл «%1$s» изменился во время перемещения, поэтому оригинал сохранён.</string>
+    <string name="move_original_kept_state">Скопировано в %1$s, но часть оригиналов удалить не удалось — их позиции просмотра и выбранные дорожки сохранены:</string>
+
+    <string name="details_open_folder">Открыть папку</string>
+    <string name="details_play_named">Воспроизвести %1$s</string>
+    <string name="details_watched">Просмотрено</string>
+    <string name="details_stopped_of">Остановлено на %1$s из %2$s · осталось %3$s</string>
+    <string name="details_stopped">Остановлено на %1$s</string>
+    <string name="details_not_played">Ещё не воспроизводилось</string>
+    <string name="details_unknown_value">Неизвестно</string>
+    <string name="details_video_count">%1$d видео</string>
+    <string name="details_videos_count">%1$d видео</string>
+    <string name="details_other_files">, прочих файлов: %1$d</string>
+    <string name="details_in_folders"> · папок: %1$d</string>
+    <string name="details_contents_partial"> (показана часть — файлов больше)</string>
+    <string name="details_type_file">Файл %1$s</string>
+    <string name="details_type_plain">Файл</string>
+    <string name="details_duration_hm">%1$d ч %2$d мин</string>
+    <string name="details_duration_ms">%1$d мин %2$s с</string>
+    <string name="details_remembered_audio">Аудио: %1$s</string>
+    <string name="details_remembered_subs">Субтитры: %1$s</string>
+    <string name="details_remembered_off">Выкл.</string>
+    <string name="details_remembered_folder">%1$s (для папки)</string>
+</resources>

@@ -11,7 +11,7 @@
         android:paddingStart="8dp" android:paddingEnd="8dp"
         android:paddingTop="14dp" android:paddingBottom="6dp">
         <ImageButton android:id="@+id/btnBack" style="@style/NexIconButton"
-            android:src="@drawable/ic_back" android:contentDescription="Back"/>
+            android:src="@drawable/ic_back" android:contentDescription="@string/browser_back"/>
         <TextView style="@style/NexText.ToolbarTitle"
             android:layout_width="0dp" android:layout_height="wrap_content"
             android:layout_weight="1" android:layout_marginStart="4dp"

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v450_forget_title">Забыть %1$s?</string>
+    <string name="v450_forget_msg">Будут удалены все данные NexPlayer для %1$s: сохранённый логин, история и позиции просмотра, запомненные дорожки аудио и субтитров, избранное, миниатюры и кэш списков. Другие серверы и локальные файлы останутся нетронутыми. При следующем подключении потребуется войти снова.</string>
+    <string name="v450_forget_confirm">Забыть всё</string>
+    <string name="v450_forgotten_toast">Сервер %1$s забыт — логин, история, избранное и кэш удалены.</string>
+    <string name="v450_forgotten_status">Сервер %1$s забыт — все связанные данные удалены.</string>
+
+    <string name="v450_clear_cache">Очистить кэш</string>
+    <string name="v450_clear_cache_note">Миниатюры, иконки, диагностика, логи и временные файлы</string>
+    <string name="v450_clear_cache_msg">Удалить %1$s кэша (миниатюры, иконки APK, диагностика, логи и временные файлы)? При необходимости они создадутся заново. Логины, избранное, история и настройки сохранятся.</string>
+    <string name="v450_clear_cache_confirm">Очистить кэш</string>
+    <string name="v450_cache_cleared_toast">Кэш очищен — освобождено %1$s.</string>
+    <string name="v450_cache_already_empty">Кэш уже пуст.</string>
+    <string name="v450_clear_history">Очистить историю</string>
+    <string name="v450_clear_history_note">Позиции просмотра, отметки «Просмотрено», «Продолжить просмотр»</string>
+    <string name="v450_clear_history_msg">Удалить всю историю просмотров (%1$d)? Позиции просмотра, отметки «Просмотрено» и раздел «Продолжить просмотр» будут очищены. Логины, избранное, запомненные дорожки и настройки сохранятся.</string>
+    <string name="v450_clear_history_confirm">Очистить историю</string>
+    <string name="v450_history_cleared_toast">История очищена — удалено записей: %1$d.</string>
+    <string name="v450_history_already_empty">История уже пуста.</string>
+    <string name="v450_history_entries">Записей: %1$d</string>
+</resources>

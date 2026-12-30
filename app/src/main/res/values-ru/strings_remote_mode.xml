@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Выбор при настройке -->
+    <string name="perm_remote_mode">Режим пульта</string>
+    <string name="perm_remote_mode_sub">Только пульт для ТВ — без медиатеки и разрешений на хранилище. Привяжите телевизор и управляйте им отсюда</string>
+
+    <!-- Настройки, оба режима -->
+    <string name="settings_group_app_mode">Режим приложения</string>
+    <string name="remote_mode_row">Перейти в режим пульта</string>
+    <string name="remote_mode_row_note_regular">Использовать NexPlayer только как пульт ТВ</string>
+    <string name="remote_mode_row_value_regular">Обычный</string>
+    <string name="remote_mode_row_value_remote">Пульт</string>
+    <string name="remote_mode_switch_regular">Перейти в обычный режим</string>
+    <string name="remote_mode_switch_regular_note">Вернуть Главную, медиатеку и модули</string>
+
+    <!-- Предупреждения при смене режима -->
+    <string name="remote_mode_to_remote_title">Перейти в режим пульта?</string>
+    <string name="remote_mode_to_remote_msg">NexPlayer перезапустится в режиме пульта ТВ: останутся только список привязанных ТВ и Настройки.\n\nГлавная, медиафайлы, Cast и модули будут скрыты, но не удалены — при возврате всё, включая привязанные ТВ, останется на месте. В этом режиме доступ к хранилищу не требуется.</string>
+    <string name="remote_mode_to_remote_confirm">Переключить и перезапустить</string>
+    <string name="remote_mode_to_regular_title">Перейти в обычный режим?</string>
+    <string name="remote_mode_to_regular_msg">NexPlayer перезапустится с полным интерфейсом: Главная, медиатека, модули и Настройки.\n\nПривязанные ТВ сохранятся — если есть хотя бы один, «Пульт» останется на нижней панели. Разрешения сейчас запрашиваться не будут; доступ к хранилищу можно выдать позже в «Настройки › Разрешения и настройка». Никакие данные не удаляются.</string>
+    <string name="remote_mode_to_regular_confirm">Переключить и перезапустить</string>
+    <string name="remote_mode_switch_failed">Не удалось сохранить смену режима — ничего не изменено.</string>
+    <string name="remote_mode_blocked">Включён режим пульта — переключитесь в обычный режим в Настройках, чтобы открыть этот раздел.</string>
+
+    <!-- Минимальные настройки режима пульта -->
+    <string name="remote_mode_group_remote">Пульт ТВ</string>
+    <string name="remote_mode_paired">Привязанные ТВ</string>
+    <string name="remote_mode_paired_note">Добавление, привязка и удаление ТВ на экране пульта</string>
+    <string name="remote_mode_paired_none">Пока нет</string>
+    <string name="remote_mode_wake">Включение ТВ (Питание)</string>
+    <string name="remote_mode_wake_note">Кнопка «Питание» включает ТВ. Для выхода из спящего режима укажите MAC-адрес Wake-on-LAN в меню ТВ на экране пульта</string>
+    <string name="remote_mode_notif">Уведомление пульта</string>
+    <string name="remote_mode_notif_note">⚡ Питание, ▶️ пауза и 🔇 звук для ТВ, не открывая пульт</string>
+    <string name="remote_mode_notif_on">Разрешено</string>
+    <string name="remote_mode_notif_off">Запрещено</string>
+    <string name="remote_mode_tile">Плитка быстрых настроек</string>
+    <string name="remote_mode_tile_note">Запуск Пульта ТВ прямо из шторки быстрых настроек</string>
+    <string name="remote_mode_tile_add">Добавить</string>
+    <string name="remote_mode_tile_manual_title">Добавление плитки «Пульт ТВ»</string>
+    <string name="remote_mode_tile_manual_msg">Опустите шторку быстрых настроек, нажмите кнопку редактирования (карандаш) и добавьте плитку «Пульт ТВ». Одно нажатие сразу откроет пульт.</string>
+
+    <!-- Диагностика -->
+    <string name="remote_mode_group_diag">Диагностика</string>
+    <string name="remote_mode_verbose_note">Пишет отладочные логи в кэш приложения для раздела «О приложении › Сохранить отладочный лог»</string>
+    <string name="remote_mode_about_note">Версия, благодарности и отладочные логи</string>
+</resources>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Заголовок и панель браузера -->
+    <string name="browser_back">Назад</string>
+    <string name="browser_search_videos">Поиск видео</string>
+    <string name="browser_grid_view">Сетка</string>
+    <string name="browser_list_view">Список</string>
+    <string name="browser_pin_home">Закрепить на Главной</string>
+    <string name="browser_unpin_home">Убрать из избранного</string>
+    <string name="browser_added_favorite">Добавлено в избранное</string>
+    <string name="browser_removed_favorite">Убрано из избранного</string>
+    <string name="browser_exit_selection">Завершить выбор</string>
+    <string name="browser_clear_search">Очистить поиск</string>
+    <string name="browser_nothing_here">Здесь пока пусто</string>
+    <string name="browser_sign_in">Войти</string>
+    <string name="browser_details">Подробности</string>
+    <string name="browser_usb_removed">USB-накопитель извлечён</string>
+    <string name="browser_listing_failed">Что-то пошло не так — попробуйте ещё раз.</string>
+    <string name="browser_guest_empty">Войдите, чтобы открыть эту папку — гостевой доступ показывает сервер, но не его общие папки.</string>
+    <string name="browser_sign_in_retry_hint">Нажмите «Войти», чтобы повторить попытку.</string>
+    <string name="browser_shares_on">Общие папки на %1$s</string>
+    <string name="browser_phone">Телефон</string>
+    <string name="browser_diagnostics_label">Диагностика NexPlayer</string>
+    <string name="browser_new_folder_denied">сервер запретил операцию (нет прав на изменение этой папки).</string>
+    <string name="browser_new_folder_readonly">Android запретил создание папки. Возможно, накопитель доступен только для чтения.</string>
+
+    <!-- Короткие подписи сортировки -->
+    <string name="sort_name_az_short">А–Я</string>
+    <string name="sort_name_za_short">Я–А</string>
+    <string name="sort_newest_short">Новые</string>
+    <string name="sort_oldest_short">Старые</string>
+    <string name="sort_largest_short">Крупные</string>
+
+    <!-- Диалоги входа -->
+    <string name="browser_sign_in_other">Войти под другим пользователем</string>
+    <string name="browser_cancel">Отмена</string>
+    <string name="browser_username">Имя пользователя</string>
+    <string name="browser_password">Пароль</string>
+    <string name="browser_guest">Гость</string>
+
+    <!-- Корневые разделы выбора папки -->
+    <string name="pick_root_internal">Внутренняя память</string>
+    <string name="pick_root_local">Локальная сеть</string>
+    <string name="pick_root_usb">USB-накопитель</string>
+
+    <!-- Подзаголовки и бейджи строк -->
+    <string name="row_folder">Папка</string>
+    <string name="row_video">Видео</string>
+    <string name="row_audio">Аудио</string>
+    <string name="row_file">Файл</string>
+    <string name="row_apk">APK</string>
+    <string name="row_apk_size">APK • %1$s</string>
+    <string name="row_badge_up_next">Далее</string>
+    <string name="row_badge_resume">Продолжить</string>
+    <string name="row_badge_watched">Просмотрено</string>
+    <string name="row_more_options">Ещё действия для %1$s</string>
+    <string name="row_more">Ещё действия</string>
+    <string name="row_selected">Выбрано</string>
+    <string name="row_left">Осталось %1$s</string>
+    <string name="row_minutes">%1$d мин</string>
+    <string name="row_hours_minutes">%1$d ч %2$d мин</string>
+
+    <!-- Поиск и фильтры -->
+    <string name="search_no_filter_match">Нет видео по этому фильтру</string>
+    <string name="search_chip_selected">%1$s, выбрано</string>
+
+    <!-- Чипы последнего / следующего эпизода -->
+    <string name="chip_up_next_desc">Следующая серия — нажмите для воспроизведения</string>
+    <string name="chip_last_played_desc">Последняя просмотренная серия — нажмите, чтобы продолжить</string>
+
+    <!-- Главная -->
+    <string name="home_refresh">Обновить</string>
+    <string name="home_updated">Обновлено только что • %1$d видео</string>
+    <string name="home_drives_connected">Подключено накопителей: %1$d</string>
+    <string name="home_usb_title">USB-накопитель</string>
+    <string name="home_internal_title">Внутренняя память</string>
+    <string name="home_local_title">Локальная сеть</string>
+    <string name="home_no_favourites">В избранном пока пусто — нажмите на звёздочку в папке, чтобы закрепить её здесь</string>
+    <string name="home_continue_desc">%1$s: %2$s, %3$s</string>
+</resources>

@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Переключатель языка приложения -->
+    <string name="settings_app_lang">Язык</string>
+    <string name="settings_app_lang_note">Язык интерфейса приложения</string>
+    <string name="settings_app_lang_system">Как в системе</string>
+    <string name="settings_lang_ru">Русский</string>
+
+    <!-- Манифест / макеты / общие -->
+    <string name="nx_install_label">Установка модуля NexPlayer</string>
+    <string name="cast_to_tv">Трансляция на ТВ</string>
+    <string name="cast_casting_to_tap">Трансляция на %1$s — нажмите для выбора экрана</string>
+    <string name="cast_name">Cast</string>
+    <string name="cast_subtitle">Chromecast и встроенная трансляция ТВ</string>
+    <string name="menu_send_to_tv">Отправить на ТВ</string>
+    <string name="menu_send_to_tv_named">Отправить на ТВ · %1$s</string>
+    <string name="about_downloads">Загрузки</string>
+
+    <!-- Настройки модулей и уведомление о переносе обновлений -->
+    <string name="settings_modules_installed_title">Есть установленные модули</string>
+    <plurals name="settings_modules_installed_msg">
+        <item quantity="one">Установлен %1$d модуль. Сначала удалите его в разделе «Модули», затем отключите эту вкладку.</item>
+        <item quantity="few">Установлено %1$d модуля. Сначала удалите их в разделе «Модули», затем отключите эту вкладку.</item>
+        <item quantity="many">Установлено %1$d модулей. Сначала удалите их в разделе «Модули», затем отключите эту вкладку.</item>
+        <item quantity="other">Установлено %1$d модулей. Сначала удалите их в разделе «Модули», затем отключите эту вкладку.</item>
+    </plurals>
+    <string name="settings_modules_repo_title">Модули</string>
+    <string name="settings_modules_repo_msg">Официальные модули опубликованы в официальном репозитории NexPlayer.\n\nВы также можете добавить файл .nx через кнопку «Установить модуль» в разделе «Модули» или открыть файл .nx напрямую в NexPlayer.</string>
+    <string name="updates_moved_note">Проверка обновлений теперь вынесена в отдельный модуль. Установите «Updates» во вкладке «Модули» или проверяйте релизы на GitHub в разделе «О приложении».</string>
+
+    <!-- Экран модулей и страница модуля -->
+    <plurals name="modules_installed_count">
+        <item quantity="one">Установлен %1$d</item>
+        <item quantity="few">Установлено %1$d</item>
+        <item quantity="many">Установлено %1$d</item>
+        <item quantity="other">Установлено %1$d</item>
+    </plurals>
+    <string name="modules_quarantined_row">%1$s — ошибка загрузки\n%2$s\nУстановите свежую копию для восстановления или нажмите, чтобы удалить файл</string>
+    <string name="modules_delete_refused_title">Удалить нерабочий файл модуля?</string>
+    <string name="modules_delete_refused_msg">%1$s\n%2$s\n\nУстановка свежей копии восстановит модуль и сохранит его данные. Удаление уберёт только сам файл — сохранённые данные останутся на устройстве.</string>
+    <string name="modules_deleted_file">Удалён файл %1$s</string>
+    <string name="modules_delete_failed">Не удалось удалить: %1$s</string>
+    <string name="modules_refused">Модуль отклонён: %1$s</string>
+    <string name="modules_install_running">Другая установка модуля уже выполняется</string>
+    <string name="modules_installed_toast">Модуль «%1$s» установлен</string>
+    <string name="modules_updated_restart">Модуль «%1$s» обновлён — перезапустите NexPlayer для применения</string>
+    <string name="modules_install_failed">Ошибка установки: %1$s</string>
+    <string name="modules_delete_title">Удалить %1$s?</string>
+    <string name="modules_delete_default_msg">Модуль будет удалён из NexPlayer.</string>
+    <string name="modules_delete_running">Другое удаление модуля уже выполняется</string>
+    <string name="modules_removing">Удаление…</string>
+    <string name="modules_restoring_progress">Восстановление… %1$d%% · %2$.0f МиБ/с</string>
+    <string name="modules_delete_stopped_title">Удаление остановлено</string>
+    <string name="modules_delete_stopped_msg">Не удалось восстановить файлов: %1$d — модуль не удалён. %2$s\n\nПринудительное удаление уберёт модуль без восстановления файлов. Его данные останутся на устройстве как есть.</string>
+    <string name="modules_keep_module">Оставить модуль</string>
+    <string name="modules_force_delete">Удалить принудительно</string>
+    <string name="modules_deleted_restart">Модуль «%1$s» удалён. Перезапустите NexPlayer, чтобы полностью остановить его работу.</string>
+    <string name="modules_deleted_restored_restart">Модуль «%1$s» удалён, восстановлено файлов: %2$d. Перезапустите NexPlayer, чтобы полностью остановить его работу.</string>
+    <string name="modules_restored_delete_failed">Данные модуля восстановлены, но удалить файл не удалось: %1$s</string>
+
+    <string name="module_detail_back">‹  Модули</string>
+    <string name="module_detail_back_desc">Назад к модулям</string>
+    <string name="module_detail_meta_official">NexPlayer · Официальный\nВерсия %1$s</string>
+    <string name="module_detail_meta_community">%1$s · Сообщество\nВерсия %2$s</string>
+    <string name="module_detail_community_warn">Модуль от сообщества — не проверен NexPlayer. Его код выполняется внутри приложения.</string>
+    <string name="module_detail_open">Открыть %1$s</string>
+    <string name="module_detail_settings_head">НАСТРОЙКИ</string>
+    <string name="module_detail_features_head">ФУНКЦИИ</string>
+    <string name="module_detail_delete">Удалить модуль</string>
+    <string name="module_detail_delete_desc">Удалить модуль %1$s</string>
+    <string name="module_row_desc">Модуль %1$s, версия %2$s</string>
+    <string name="module_row_desc_attention">Модуль %1$s, версия %2$s, требует внимания</string>
+
+    <!-- Короткие описания официальных модулей -->
+    <string name="module_short_abrepeat">Точный повтор фрагмента видео</string>
+    <string name="module_short_backup">Резервное копирование настроек</string>
+    <string name="module_short_cast">Chromecast и трансляция на ТВ</string>
+    <string name="module_short_dlna">DLNA-серверы в вашей сети Wi-Fi</string>
+    <string name="module_short_mediainfo">Качество и кодеки в «Сведениях»</string>
+    <string name="module_short_playercontrols">Яркость, громкость и блокировка</string>
+    <string name="module_short_playertheme">Конструктор своей темы</string>
+    <string name="module_short_skipintro">Пропуск заставок и титров</string>
+    <string name="module_short_smbserver">Раздача папки по SMB</string>
+    <string name="module_short_subtitles">Поиск субтитров онлайн</string>
+    <string name="module_short_themes">Темы для всего плеера</string>
+    <string name="module_short_updates">Проверка и установка обновлений</string>
+    <string name="module_short_privacy">Детский и гостевой профили</string>
+    <string name="module_short_watchstats">Статистика, топ сериалов и серии</string>
+    <string name="module_short_vault">Шифрование файлов по биометрии</string>
+
+    <!-- Экран согласия при установке модуля и разрешения -->
+    <string name="module_consent_official">Официальный модуль — подпись подтверждена.</string>
+    <string name="module_consent_community">Модуль от сообщества — НЕ проверен NexPlayer.</string>
+    <string name="module_consent_version">%1$s v%2$s (код %3$d)</string>
+    <string name="module_consent_author">Автор: %1$s</string>
+    <string name="module_consent_id">ID модуля: %1$s</string>
+    <string name="module_consent_corrupt">Установленная копия повреждена и не читается. Установка этого файла восстановит модуль; сохранённые данные останутся.</string>
+    <string name="module_consent_replaces">Заменит установленную v%1$s (код %2$d) → код %3$d</string>
+    <string name="module_consent_same_ver"> — та же версия (переустановка)</string>
+    <string name="module_consent_downgrade">Эта версия СТАРШЕ установленной — установка будет ОТКЛОНЕНА (понижение версии). Для отката сначала удалите модуль.</string>
+    <string name="module_consent_diff_key">Подписан ДРУГИМ ключом автора — установка будет ОТКЛОНЕНА.</string>
+    <string name="module_consent_added_perms">Новые заявленные возможности: %1$s</string>
+    <string name="module_consent_removed_perms">Больше не запрашивается: %1$s</string>
+    <string name="module_consent_added_features">Новые функции (изначально выключены, включаются на странице модуля): %1$s</string>
+    <string name="module_consent_no_sandbox">Модуль выполняет код внутри NexPlayer с теми же правами, что и само приложение (файлы, сеть, сохранённые логины). Изоляция (песочница) отсутствует.</string>
+    <string name="module_consent_declared">Заявленные возможности (указаны автором, технически не ограничиваются): %1$s</string>
+    <string name="module_consent_none_declared">не указаны</string>
+    <string name="module_consent_sensitive_official">Расширенный доступ хоста (только официальные): %1$s</string>
+    <string name="module_consent_sensitive_community">Заявлен расширенный доступ (%1$s) — NexPlayer НЕ предоставит его модулю от сообщества.</string>
+    <string name="module_consent_fingerprint">Отпечаток ключа автора:\n%1$s</string>
+    <string name="module_consent_legacy_v1">Подписан устаревшей подписью v1.</string>
+
+    <string name="module_perm_player_events">Отслеживать, какие видео и когда вы смотрите</string>
+    <string name="module_perm_player_controls">Управлять видеоплеером</string>
+    <string name="module_perm_media_info">Читать технические сведения о видеофайлах</string>
+    <string name="module_perm_app_update">Предлагать обновления NexPlayer для установки</string>
+    <string name="module_perm_lan_media">Искать и просматривать медиасерверы в сети Wi-Fi</string>
+    <string name="module_perm_lan_server">Открывать общий доступ к файлам этого телефона по Wi-Fi</string>
+    <string name="module_perm_network_state">Просматривать сведения о вашей сети Wi-Fi</string>
+    <string name="module_perm_smb_login">Читать сохранённые пароли серверов (только официальные модули)</string>
+    <string name="module_perm_profile_lock">Блокировать NexPlayer в профиле с PIN-кодом (только официальные модули)</string>
+    <string name="module_perm_app_backup">Создавать и восстанавливать резервные копии настроек, истории и логинов (только официальные модули)</string>
+    <string name="module_perm_cast">Искать ТВ в сети Wi-Fi и запускать на них видео</string>
+    <string name="module_perm_home_actions">Добавлять кнопку на Главную</string>
+    <string name="module_perm_item_menu">Добавлять пункты в меню файла</string>
+    <string name="module_perm_foreground_service">Работать в фоновом режиме с уведомлением</string>
+    <string name="module_perm_folder_picker">Запрашивать выбор папки</string>
+    <string name="module_perm_file_picker">Запрашивать выбор файлов</string>
+    <string name="module_perm_play_for_me">Воспроизводить собственные видео в NexPlayer</string>
+    <string name="module_perm_private_storage">Хранить собственные файлы внутри NexPlayer</string>
+    <string name="module_perm_biometric">Запрашивать подтверждение по отпечатку пальца или лицу</string>
+    <string name="module_perm_listing">Изменять отображение списков файлов</string>
+    <string name="module_perm_theme">Изменять оформление NexPlayer</string>
+
+    <!-- NxInstallActivity / ModuleScreenActivity / ModuleForegroundService -->
+    <string name="nx_install_disabled">Раздел модулей выключен.\n\nСначала включите вкладку «Модули» в Настройках, затем снова откройте этот файл .nx.</string>
+    <string name="nx_install_no_file">Файл модуля не передан.</string>
+    <string name="nx_install_checking">Проверка модуля…</string>
+    <string name="nx_install_installing">Установка…</string>
+    <string name="nx_install_running">Другая установка модуля уже выполняется.</string>
+    <string name="module_not_installed">Модуль не установлен</string>
+    <string name="module_failed_open">Не удалось открыть модуль</string>
+    <string name="module_svc_channel">Службы модулей</string>
+    <string name="module_svc_channel_desc">Фоновая работа модулей NexPlayer (например, SMB Server)</string>
+    <string name="module_svc_running">Модуль работает</string>
+    <string name="module_svc_stop">Стоп</string>
+
+    <!-- Интерфейс Cast -->
+    <string name="cast_displays_title">Экраны</string>
+    <string name="cast_displays_hint">Выберите ТВ, затем откройте любой файл как обычно (или через «Отправить на ТВ») — воспроизведение пойдёт на телевизоре.</string>
+    <string name="cast_open_controller">Открыть пульт Cast</string>
+    <string name="cast_disconnect_upper">ОТКЛЮЧИТЬ</string>
+    <string name="cast_disconnect">Отключить</string>
+    <string name="cast_searching_wifi">Поиск ТВ в этой сети Wi-Fi…</string>
+    <string name="cast_searching">Поиск…</string>
+    <string name="cast_searching_tvs">Поиск телевизоров…</string>
+    <string name="cast_search_again">Искать снова</string>
+    <string name="cast_no_device_guide">Устройства Chromecast не найдены. Убедитесь, что телевизор поддерживает Chromecast (или к нему подключена приставка), включён и находится в той же сети Wi-Fi, что и телефон. Затем повторите поиск.</string>
+    <string name="cast_state_connecting">Подключение…</string>
+    <string name="cast_state_buffering">Буферизация…</string>
+    <string name="cast_state_playing">Воспроизводится</string>
+    <string name="cast_state_paused">На паузе</string>
+    <string name="cast_state_finished">Завершено</string>
+    <string name="cast_state_error">Ошибка</string>
+    <string name="cast_state_disconnected">Отключено</string>
+    <string name="cast_state_connected">Подключено</string>
+    <string name="cast_state_connecting_to">Подключение к %1$s…</string>
+    <string name="cast_state_buffering_on">Буферизация на %1$s…</string>
+    <string name="cast_state_playing_on">Воспроизводится на %1$s</string>
+    <string name="cast_state_paused_on">На паузе на %1$s</string>
+    <string name="cast_state_finished_on">Завершено на %1$s</string>
+    <string name="cast_state_failed_on">Ошибка воспроизведения на %1$s</string>
+    <string name="cast_state_tv_disconnected">ТВ отключён</string>
+    <string name="cast_state_connected_renderer">Подключено к «%1$s»</string>
+    <string name="cast_state_connected_play">Подключено к «%1$s» — откройте любой файл</string>
+    <string name="cast_state_connected_to">Подключено к %1$s</string>
+    <string name="cast_state_casting_to">Трансляция на %1$s</string>
+    <string name="cast_section_tv">ТВ</string>
+    <string name="cast_section_now_playing">Сейчас играет</string>
+    <string name="cast_section_last_error">Последняя ошибка</string>
+    <string name="cast_section_diagnostics">Диагностика</string>
+    <string name="cast_copy_last_error">Скопировать последнюю ошибку</string>
+    <string name="cast_last_error_copied">Последняя ошибка скопирована</string>
+    <string name="cast_error_copied">Ошибка скопирована</string>
+    <string name="cast_diag_hint">Удерживайте текст диагностики, чтобы скопировать.</string>
+    <string name="cast_diag_copied">Диагностика скопирована.</string>
+    <string name="cast_guide">Нажмите иконку трансляции в шапке любого экрана, выберите телевизор в «Экранах» и запустите любой файл как обычно (или через «Отправить на ТВ» в меню файла). Видео откроется на ТВ, а на телефоне появятся вертикальный пульт и медиауведомление. Кнопка «ОТКЛЮЧИТЬ» в «Экранах» (или «Стоп» здесь) вернёт воспроизведение на телефон.\n\nТелевизор должен поддерживать встроенный Chromecast (или иметь подключённую приставку Chromecast) в той же сети Wi-Fi, что и телефон. Поддерживаемые файлы передаются напрямую; остальные телефон перекодирует на лету, что может вызывать буферизацию (особенно в 4K) и повышенный расход батареи. DRM-потоки и файлы из Vault транслировать нельзя. Одноимённый файл субтитров .vtt рядом с локальным или сетевым видео отправляется автоматически.</string>
+    <string name="cast_tv_not_found">Этот телевизор больше не найден. Повторите поиск.</string>
+    <string name="cast_disconnected_renderer">Отключено от «%1$s»</string>
+    <string name="cast_disconnected_local">Отключено от «%1$s». Файлы снова воспроизводятся на телефоне.</string>
+    <string name="cast_off_note">Трансляция отключена. Чтобы пользоваться ею, включите «Cast icon on Home» в параметрах этого модуля.</string>
+    <string name="cast_tv_default">ТВ</string>
+    <string name="cast_played_time">%1$s прошло</string>
+    <string name="cast_total_time">%1$s всего</string>
+    <string name="cast_left_time">-%1$s осталось</string>
+    <string name="cast_start_failed_retry">Не удалось запустить на ТВ — нажмите «Повторить»</string>
+    <string name="cast_error_retry">%1$s — нажмите «Повторить»</string>
+    <string name="cast_seek_unavailable">Перемотка пока недоступна</string>
+    <string name="cast_reading_info">Чтение сведений о файле…</string>
+    <string name="cast_info_title">Сведения</string>
+    <string name="cast_dim_desc">Трансляция — нажмите, чтобы показать управление</string>
+    <string name="cast_artwork_desc">Обложка</string>
+    <string name="cast_casting_desc">Трансляция</string>
+    <string name="cast_audio_unavailable">Аудиодорожки пока недоступны</string>
+    <string name="cast_track_n">Дорожка %1$d</string>
+    <string name="cast_audio_title">Аудио</string>
+    <string name="cast_audio_switch_failed">Не удалось переключить аудиодорожку</string>
+    <string name="cast_subtitles_title">Субтитры</string>
+    <string name="cast_subtitles_unsupported">Переключение субтитров во время трансляции пока не поддерживается</string>
+    <string name="cast_subtitles_unsupported_vtt">Переключение субтитров во время трансляции пока не поддерживается. Одноимённые субтитры .vtt были отправлены при запуске.</string>
+    <string name="cast_notif_channel">Трансляция Cast</string>
+    <string name="cast_notif_channel_desc">Управление воспроизведением на телевизоре</string>
+    <string name="cast_notif_output">Вывод</string>
+    <string name="cast_replay">Повтор</string>
+    <string name="cast_retry">Повторить</string>
+    <string name="cast_info_format">Формат</string>
+    <string name="cast_info_duration">Длительность</string>
+    <string name="cast_info_video">Видео</string>
+    <string name="cast_info_resolution">Разрешение</string>
+    <string name="cast_info_frame_rate">Частота кадров</string>
+    <string name="cast_info_video_bitrate">Битрейт видео</string>
+    <string name="cast_info_audio">Аудио</string>
+    <string name="cast_info_audio_bitrate">Битрейт аудио</string>
+    <string name="cast_info_sending">Передача</string>
+    <string name="cast_info_ch">%1$d кан.</string>
+
+    <!-- Установщик APK -->
+    <string name="apk_install_in_progress">Установка APK уже выполняется.</string>
+    <string name="apk_install_confirm_title">Установить %1$s?</string>
+    <string name="apk_install_confirm_msg">Файл: %1$s\nРазмер: %2$s\n\nОткроется системный установщик Android. NexPlayer сам ничего не устанавливает.</string>
+    <string name="apk_install_too_large">Файл весит %1$s — это превышает лимит %2$s для загрузки APK, поэтому скачивание отменено.</string>
+    <string name="apk_install_this_title">Установить этот APK?</string>
+    <string name="apk_install_this_msg">Файл: %1$s\n%2$s\n\nОткроется системный установщик Android. NexPlayer сам ничего не устанавливает.</string>
+    <string name="apk_install_open_settings_failed">Не удалось открыть Настройки на этом устройстве.</string>
+    <string name="apk_download_cancelled">Загрузка отменена.</string>
+    <string name="apk_signer_same">Обновление установленного приложения (тот же ключ)</string>
+    <string name="apk_signer_diff">ДРУГОЙ ключ подписи — Android откажется обновлять или потребует сначала удалить старую версию</string>
+    <string name="apk_signer_new">Новое приложение (ещё не установлено)</string>
+    <string name="apk_identity_package">Пакет: %1$s</string>
+    <string name="apk_identity_full">Приложение: %1$s\nПакет: %2$s\nВерсия: %3$s (%4$d)\nПодпись: %5$s</string>
+</resources>

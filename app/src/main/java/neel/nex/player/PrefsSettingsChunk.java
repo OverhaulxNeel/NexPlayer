@@ -66,6 +66,13 @@ abstract class PrefsSettingsChunk extends PrefsKeysChunk {
     public String theme() { return safeString(sp, KEY_THEME, "white"); }
     public void setTheme(String v) { sp.edit().putString(KEY_THEME, v).apply(); }
 
+    public String appLanguage() {
+        return AppLanguage.normalize(safeString(sp, KEY_APP_LANGUAGE, AppLanguage.SYSTEM));
+    }
+    public void setAppLanguage(String v) {
+        sp.edit().putString(KEY_APP_LANGUAGE, AppLanguage.normalize(v)).apply();
+    }
+
     /** User-chosen launcher/in-app icon. Unknown values normalize
      *  to Stock, never to a missing alias. Commit on set: Apply
      *  restarts the process immediately after. */

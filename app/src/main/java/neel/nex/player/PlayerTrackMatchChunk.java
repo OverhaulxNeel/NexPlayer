@@ -332,6 +332,7 @@ abstract class PlayerTrackMatchChunk extends PlayerTracksChunk {
      *  English track is the Bengali/eng bug in reverse). */
     protected static String[] langNeedles(String code) {
         if ("ja".equals(code) || "jpn".equals(code)) return new String[]{"japanese", "jpn", "ja"};
+        if ("ru".equals(code) || "rus".equals(code)) return new String[]{"russian", "rus", "ru", "русский"};
         if ("de".equals(code) || "deu".equals(code)) return new String[]{"german", "deu", "ger", "de"};
         if ("fr".equals(code) || "fra".equals(code)) return new String[]{"french", "fra", "fre", "fr"};
         if ("es".equals(code) || "spa".equals(code)) return new String[]{"spanish", "spa", "es"};

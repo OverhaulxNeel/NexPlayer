@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_back">Назад</string>
+    <string name="player_audio_subtitles">Аудио и субтитры</string>
+    <string name="player_more_options">Ещё параметры</string>
+    <string name="player_back_seconds">Назад на %1$d с</string>
+    <string name="player_forward_seconds">Вперёд на %1$d с</string>
+    <string name="player_play_pause">Воспроизведение или пауза</string>
+    <string name="player_unlock_controls">Разблокировать экран</string>
+    <string name="player_lock_controls">Заблокировать экран</string>
+    <string name="player_aspect_ratio">Соотношение сторон</string>
+    <string name="player_aspect_fit">Вписать</string>
+    <string name="player_aspect_fill">Заполнить</string>
+    <string name="player_aspect_chip">Формат: %1$s</string>
+    <string name="player_playback_speed">Скорость воспроизведения</string>
+    <string name="player_sleep_timer">Таймер сна</string>
+    <string name="player_rotate_screen">Повернуть экран</string>
+    <string name="player_next_episode">Следующая серия</string>
+    <string name="player_next_episode_desc">Следующая серия: %1$s</string>
+    <string name="player_seek_keys_hint">Перемотка: Влево / Вправо = ±3 мин</string>
+    <string name="player_portrait">Портретная</string>
+    <string name="player_landscape">Альбомная</string>
+    <string name="player_jump_to_time">Перейти ко времени</string>
+    <string name="player_jump_to_time_title">Перейти ко времени</string>
+    <string name="player_jump_to_time_message">Введите время (мм:сс)</string>
+    <string name="player_go">Перейти</string>
+    <string name="player_cancel">Отмена</string>
+    <string name="player_ok">ОК</string>
+    <string name="player_video_information">Сведения о видео</string>
+    <string name="player_repeat_mode">Повтор: %1$s</string>
+    <string name="player_repeat_one">Повтор одного</string>
+    <string name="player_repeat_off">Повтор выкл.</string>
+    <string name="player_off">Выкл.</string>
+    <string name="player_close">Закрыть плеер</string>
+    <string name="player_minutes">%1$d мин</string>
+    <string name="player_minutes_short">%1$d мин</string>
+    <string name="player_sleep_timer_chip">Таймер сна: %1$d мин</string>
+    <string name="player_info_file">Файл: %1$s</string>
+    <string name="player_info_duration">Длительность: %1$s</string>
+    <string name="player_info_current_time">Текущее время: %1$s</string>
+    <string name="player_info_audio_track">Аудиодорожка: %1$s</string>
+    <string name="player_info_subtitle_track">Субтитры: %1$s</string>
+    <string name="player_track_disabled">Отключено</string>
+    <string name="player_no_audio_tracks">Нет аудиодорожек</string>
+    <string name="player_no_subtitles">В этом видео нет субтитров</string>
+    <string name="player_disable_track">Отключить дорожку</string>
+    <string name="player_track_selected_desc">%1$s, выбрано</string>
+    <string name="player_error_engine">Не удалось запустить движок VLC: %1$s</string>
+    <string name="player_error_unknown">неизвестная ошибка</string>
+    <string name="player_error_playback">Ошибка воспроизведения — возможно, этому файлу нужен другой декодер</string>
+    <string name="player_error_no_video">Нет видео для воспроизведения</string>
+    <string name="player_error_list_tracks">Не удалось загрузить список дорожек</string>
+    <string name="player_tracks_audio">АУДИО</string>
+    <string name="player_tracks_subtitles">СУБТИТРЫ</string>
+    <string name="player_tracks_audio_note">Выбор автоматически применится к следующим сериям в этой папке.</string>
+    <string name="player_tracks_subtitles_note">Запоминается для файла и для всей папки.</string>
+</resources>

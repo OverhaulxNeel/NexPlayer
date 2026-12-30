@@ -29,7 +29,7 @@
                 android:background="@drawable/ripple_oval"
                 android:src="@drawable/ic_cast_normal"
                 app:tint="@null"
-                android:contentDescription="Cast to TV"
+                android:contentDescription="@string/cast_to_tv"
                 android:visibility="gone"/>
             <!-- AC: Remote top-right corner; INVISIBLE reserves slot. -->
             <ImageButton android:id="@+id/btnRemote"
@@ -37,7 +37,7 @@
                 android:layout_gravity="center_vertical"
                 android:background="@drawable/ripple_oval"
                 android:src="@drawable/ic_remote"
-                android:contentDescription="TV Remote"
+                android:contentDescription="@string/remote_title"
                 android:visibility="invisible"/>
         </LinearLayout>
 
@@ -95,6 +95,9 @@
                     android:clickable="true" android:focusable="true" android:foreground="@drawable/ripple_r9"/>
             </LinearLayout>
         </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/nexDivider"/>
+        <!-- App interface language picker -->
+        <include android:id="@+id/rowAppLanguage" layout="@layout/item_setting_row"/>
         <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/nexDivider"/>
         <!-- 7.0.0: launcher + in-app icon picker -->
         <include android:id="@+id/rowIcons" layout="@layout/item_setting_row"/>

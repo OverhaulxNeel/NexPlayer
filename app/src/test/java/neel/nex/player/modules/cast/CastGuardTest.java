@@ -137,21 +137,28 @@ public class CastGuardTest {
                     s.contains(BANNED_TYPE));
         }
         String dialogs = host("CastDialogs.java");
-        assertEquals(1, count(dialogs, "\"Displays\""));
-        assertEquals(1, count(dialogs, "\"DISCONNECT\""));
+        String extraStrings = read(repoFile(
+                "app/src/main/res/values/strings_extra.xml"));
+        assertEquals(1, count(dialogs, "R.string.cast_displays_title"));
+        assertTrue(extraStrings.contains(">Displays<"));
+        assertEquals(1, count(dialogs, "R.string.cast_disconnect_upper"));
+        assertTrue(extraStrings.contains(">DISCONNECT<"));
         assertEquals(0, count(dialogs, "\"Stop\""));
         assertTrue(dialogs.contains("displaysDialog.isShowing()"));
         assertTrue(dialogs.contains("clearUiListener(fill)"));
         assertTrue(dialogs.indexOf("setBackgroundDrawable")
                 < dialogs.indexOf("dialog.show()"));
         String screen = host("CastScreen.java");
-        assertEquals(1, count(screen, "\"Stop\""));
+        assertEquals(1, count(screen, "R.string.audio_stop"));
+        assertTrue(screen.contains("R.string.cast_guide"));
+        assertTrue(screen.contains("R.string.cast_diag_hint"));
+        assertTrue(screen.contains("hairline"));
         for (String want : new String[]{"Chromecast built-in",
                 "same Wi-Fi", "DRM", "Vault", ".vtt",
                 "cast icon in any header", "Displays",
-                "Long-press diagnostics to copy", "hairline"}) {
+                "Long-press diagnostics to copy"}) {
             assertTrue("guide missing " + want,
-                    screen.contains(want));
+                    extraStrings.contains(want));
         }
         String state = host("CastHostState.java");
         for (String want : new String[]{"enabledEnabler",
@@ -194,7 +201,7 @@ public class CastGuardTest {
         assertTrue(playerMode.contains(
                 "CastHostState.enabledEnabler"));
         assertTrue(playerMode.contains("shouldRoute"));
-        assertTrue(playerMode.contains("Playing on "));
+        assertTrue(playerMode.contains("R.string.cast_state_playing_on"));
         assertFalse(playerMode.contains("neel.nex.cast"));
         // Host renders the Cast page; removal stops cast.
         String screenAct = host("ModuleScreenActivity.java");
@@ -385,7 +392,10 @@ public class CastGuardTest {
         assertTrue(mode.contains("remaining("));
         assertTrue(mode.contains("DIM_AFTER_MS"));
         assertTrue(mode.contains("audioTracks"));
-        assertTrue(mode.contains(
+        assertTrue(mode.contains("R.string.cast_subtitles_unsupported"));
+        String extraStrings = read(repoFile(
+                "app/src/main/res/values/strings_extra.xml"));
+        assertTrue(extraStrings.contains(
                 "Subtitles not yet supported while casting"));
         assertFalse(mode.contains("setVolume"));
         assertFalse(mode.contains("Cast volume"));

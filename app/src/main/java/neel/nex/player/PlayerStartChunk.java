@@ -578,6 +578,7 @@ abstract class PlayerStartChunk extends PlayerEngineChunk {
                                 player.play();
                             } catch (Exception ignored) { finish(); }
                         } else {
+                            externalPlaybackCompleted = true;
                             finish();
                         }
                         break;
@@ -710,6 +711,20 @@ abstract class PlayerStartChunk extends PlayerEngineChunk {
                 }
             } catch (Exception ignored) {}
         }
+        // HTTP(S) streaming options (LAMPA / TorrServe / HLS / DASH / IPTV):
+        // auto-reconnect on transient drops, plus strictly sanitized
+        // User-Agent and Referer headers when supplied by the caller.
+        if (ExternalStreamIntent.isHttpUri(playUri)) {
+            try {
+                media.addOption(":http-reconnect");
+                if (externalUserAgent != null && !externalUserAgent.isEmpty()) {
+                    media.addOption(":http-user-agent=" + externalUserAgent);
+                }
+                if (externalReferer != null && !externalReferer.isEmpty()) {
+                    media.addOption(":http-referrer=" + externalReferer);
+                }
+            } catch (Exception ignored) {}
+        }
         // v7: attach ONLY the subtitle URIs BrowserActivity passed in
         // (it already listed the folder). No extras -> no external
         // subtitles; embedded tracks still work. NEVER list a folder
@@ -729,9 +744,14 @@ abstract class PlayerStartChunk extends PlayerEngineChunk {
         pendingResumeMs = 0;
         if (!seekedToResume) {
             long resume = 0;
-            try {
-                if (history != null) resume = history.resumePosition(historyKey);
-            } catch (Exception ignored) {}
+            if (externalStartPosMs > 0) {
+                resume = externalStartPosMs;
+                externalStartPosMs = -1;
+            } else {
+                try {
+                    if (history != null) resume = history.resumePosition(historyKey);
+                } catch (Exception ignored) {}
+            }
             seekedToResume = true;
             if (resume > 0) {
                 pendingResumeMs = resume;

@@ -38,7 +38,7 @@ final class UpdatesMovedNote {
             if (!consume(sp)) return;
             new AlertDialog.Builder(a)
                     .setTitle(R.string.about_updates)
-                    .setMessage(TEXT)
+                    .setMessage(R.string.updates_moved_note)
                     .setPositiveButton(android.R.string.ok, null)
                     .show();
         } catch (Throwable t) {

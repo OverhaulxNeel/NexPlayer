@@ -92,7 +92,7 @@ abstract class ApkPromptChunk extends ApkDiagChunk {
         if (activity == null || activity.isFinishing() || item == null) return;
         if (!acquireInstall()) {
             Toast.makeText(activity,
-                    "An APK install is already in progress.",
+                    R.string.apk_install_in_progress,
                     Toast.LENGTH_SHORT).show();
             return;
         }
@@ -184,17 +184,17 @@ abstract class ApkPromptChunk extends ApkDiagChunk {
                             return;
                         }
                         String sizeText = fSize > 0
-                                ? MediaItem.formatSize(fSize) : "Unknown";
+                                ? MediaItem.formatSize(fSize)
+                                : activity.getString(R.string.details_unknown_value);
                         final boolean[] proceeded = {false};
                         AlertDialog.Builder b = new AlertDialog.Builder(activity)
                                 .setOnDismissListener(d -> {
                                     if (!proceeded[0]) releaseInstall();
                                 })
-                                .setTitle("Install " + item.name + "?")
-                                .setMessage("File: " + item.name
-                                        + "\nSize: " + sizeText
-                                        + "\n\nThis opens the Android installer. "
-                                        + "NexPlayer will not install anything by itself.")
+                                .setTitle(activity.getString(
+                                        R.string.apk_install_confirm_title, item.name))
+                                .setMessage(activity.getString(
+                                        R.string.apk_install_confirm_msg, item.name, sizeText))
                                 .setPositiveButton(R.string.apk_install_install,
                                         new DialogInterface.OnClickListener() {
                                     @Override public void onClick(DialogInterface d, int which) {
@@ -243,7 +243,7 @@ abstract class ApkPromptChunk extends ApkDiagChunk {
                             try { activity.startActivity(i); }
                             catch (ActivityNotFoundException e) {
                                 Toast.makeText(activity,
-                                        "Could not open Settings on this device.",
+                                        R.string.apk_install_open_settings_failed,
                                         Toast.LENGTH_SHORT).show();
                             }
                         }

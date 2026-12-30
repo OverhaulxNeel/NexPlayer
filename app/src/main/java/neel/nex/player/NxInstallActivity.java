@@ -39,7 +39,7 @@ public class NxInstallActivity extends ThemedActivity {
         root.setBackgroundColor(Themes.color(this, R.attr.nexBg));
 
         TextView title = new TextView(this);
-        title.setText("Install module");
+        title.setText(R.string.module_add);
         title.setTextSize(28);
         title.setTypeface(title.getTypeface(), android.graphics.Typeface.BOLD);
         title.setTextColor(Themes.color(this, R.attr.nexText));
@@ -66,20 +66,19 @@ public class NxInstallActivity extends ThemedActivity {
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
 
         installBtn = new Button(this);
-        installBtn.setText("Install");
+        installBtn.setText(R.string.apk_install_install);
         installBtn.setEnabled(false);
         installBtn.setOnClickListener(v -> install());
         root.addView(installBtn);
 
         Button cancel = new Button(this);
-        cancel.setText("Cancel");
+        cancel.setText(android.R.string.cancel);
         cancel.setOnClickListener(v -> onBackPressed());
         root.addView(cancel);
         setContentView(root);
 
         if (!modulesOn) {
-            info.setText("Modules are turned off.\n\nEnable the Modules tab "
-                    + "from Settings first, then open this .nx file again.");
+            info.setText(R.string.nx_install_disabled);
             installBtn.setVisibility(android.view.View.GONE);
             return;
         }
@@ -89,11 +88,11 @@ public class NxInstallActivity extends ThemedActivity {
         else if (Intent.ACTION_SEND.equals(action))
             uri = getIntent().getParcelableExtra(Intent.EXTRA_STREAM);
         if (uri == null || !acceptableUri(uri)) {
-            info.setText("No module file was given.");
+            info.setText(R.string.nx_install_no_file);
             return;
         }
         final Uri fileUri = uri;
-        info.setText("Checking module…");
+        info.setText(R.string.nx_install_checking);
         new Thread(() -> {
             try {
                 byte[] data = readAll(fileUri);
@@ -107,20 +106,20 @@ public class NxInstallActivity extends ThemedActivity {
                     bytes = data;
                     parsed = p;
                     boolean official = ModuleLoader.isOfficial(p.fingerprint);
-                    verdict.setText(ModuleConsent.verdict(official));
-                    info.setText(ModuleConsent.body(p, old, official,
+                    verdict.setText(ModuleConsent.verdict(this, official));
+                    info.setText(ModuleConsent.body(this, p, old, official,
                             corrupt));
                     // D13: rotation during an install re-inspects;
                     // Install stays disabled until that install ends.
                     installBtn.setEnabled(!ModuleLoader.installInFlight());
                     if (ModuleLoader.installInFlight())
                         info.setText(info.getText()
-                                + "\n\nInstalling\u2026");
+                                + "\n\n" + getString(R.string.nx_install_installing));
                 });
             } catch (Throwable e) {
                 runOnUiThread(() -> {
                     if (!isFinishing() && !isDestroyed())
-                        info.setText("Module refused: " + e.getMessage());
+                        info.setText(getString(R.string.modules_refused, e.getMessage()));
                 });
             }
         }, "nex-nx-open").start();
@@ -161,7 +160,7 @@ public class NxInstallActivity extends ThemedActivity {
     private void install() {
         if (bytes == null || parsed == null) return;
         if (!ModuleLoader.tryBeginInstall()) {
-            info.setText("Another module install is already running.");
+            info.setText(R.string.nx_install_running);
             return;
         }
         installBtn.setEnabled(false);
@@ -173,9 +172,8 @@ public class NxInstallActivity extends ThemedActivity {
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     Toast.makeText(this, live
-                            ? p.manifest.name + " installed"
-                            : p.manifest.name
-                                    + " updated — restart NexPlayer to load it",
+                            ? getString(R.string.modules_installed_toast, p.manifest.name)
+                            : getString(R.string.modules_updated_restart, p.manifest.name),
                             Toast.LENGTH_LONG).show();
                     openModules();
                 });
@@ -183,7 +181,7 @@ public class NxInstallActivity extends ThemedActivity {
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     installBtn.setEnabled(true);
-                    info.setText("Install failed: " + e.getMessage());
+                    info.setText(getString(R.string.modules_install_failed, e.getMessage()));
                 });
             } finally {
                 ModuleLoader.endInstall();

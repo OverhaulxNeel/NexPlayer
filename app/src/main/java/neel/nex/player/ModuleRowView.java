@@ -108,6 +108,28 @@ final class ModuleRowView {
      *  phone width. The detail page keeps the module's full
      *  manifest description. Unknown modules fall back to their
      *  own description. */
+    static String shortLine(Context ctx, ModuleLoader.Loaded l) {
+        if (ctx == null) return shortLine(l);
+        switch (l.manifest.id) {
+            case "neel.nex.abrepeat": return ctx.getString(R.string.module_short_abrepeat);
+            case "neel.nex.backup": return ctx.getString(R.string.module_short_backup);
+            case "neel.nex.cast": return ctx.getString(R.string.module_short_cast);
+            case "neel.nex.dlna": return ctx.getString(R.string.module_short_dlna);
+            case "neel.nex.mediainfo": return ctx.getString(R.string.module_short_mediainfo);
+            case "neel.nex.playercontrols": return ctx.getString(R.string.module_short_playercontrols);
+            case "neel.nex.playertheme": return ctx.getString(R.string.module_short_playertheme);
+            case "neel.nex.skipintro": return ctx.getString(R.string.module_short_skipintro);
+            case "neel.nex.smbserver": return ctx.getString(R.string.module_short_smbserver);
+            case "neel.nex.subtitles": return ctx.getString(R.string.module_short_subtitles);
+            case "neel.nex.themes": return ctx.getString(R.string.module_short_themes);
+            case "neel.nex.updates": return ctx.getString(R.string.module_short_updates);
+            case "neel.nex.privacy": return ctx.getString(R.string.module_short_privacy);
+            case "neel.nex.watchstats": return ctx.getString(R.string.module_short_watchstats);
+            case "neel.nex.vault": return ctx.getString(R.string.module_short_vault);
+            default: return l.manifest.description;
+        }
+    }
+
     static String shortLine(ModuleLoader.Loaded l) {
         switch (l.manifest.id) {
             case "neel.nex.abrepeat": return "Loop part of a video exactly";
@@ -148,8 +170,9 @@ final class ModuleRowView {
         row.setClickable(true);
         row.setFocusable(true);
         boolean attention = ModuleAttention.prefs(ctx).get(l.manifest.id);
-        row.setContentDescription(l.manifest.name + " module, version "
-                + l.manifest.version + (attention ? ", needs attention" : ""));
+        row.setContentDescription(ctx.getString(
+                attention ? R.string.module_row_desc_attention : R.string.module_row_desc,
+                l.manifest.name, l.manifest.version));
         row.setOnClickListener(v -> actions.detail(l));
 
         row.addView(tile(ctx, l, 44));
@@ -169,7 +192,7 @@ final class ModuleRowView {
         name.setMaxLines(1);
         name.setEllipsize(TextUtils.TruncateAt.END);
         titles.addView(name);
-        String line = shortLine(l);
+        String line = shortLine(ctx, l);
         if (!line.isEmpty()) {
             TextView desc = new TextView(ctx);
             desc.setText(line);

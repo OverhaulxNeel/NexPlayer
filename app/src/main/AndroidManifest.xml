@@ -60,6 +60,7 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:networkSecurityConfig="@xml/network_security_config"
         android:usesCleartextTraffic="false"
+        android:localeConfig="@xml/locales_config"
         android:extractNativeLibs="true"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
@@ -187,9 +188,13 @@
              app minimised. Audio ONLY; video never goes through it. -->
 
         <!-- H2: thin exported Open-with trampoline. PlayerActivity /
-             AudioPlayerActivity are NOT exported; other apps can only
-             hand a content/file media URI to this activity, which
-             strips every internal extra before forwarding. -->
+             AudioPlayerActivity are NOT exported; other apps (file
+             managers, galleries, LAMPA, TorrServe, IPTV/streaming
+             apps) hand a local or network media URI here. Internal
+             extras are never forwarded; only strictly allowlisted
+             external stream metadata (title, start position, safe
+             HTTP headers, http(s) subtitles/playlist) goes through
+             ExternalStreamIntent. -->
         <activity android:name=".OpenWithActivity"
             android:exported="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
@@ -199,15 +204,71 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="content" android:mimeType="video/*" />
                 <data android:scheme="file" android:mimeType="video/*" />
+                <data android:scheme="http" android:mimeType="video/*" />
+                <data android:scheme="https" android:mimeType="video/*" />
                 <data android:scheme="content" android:mimeType="audio/*" />
                 <data android:scheme="file" android:mimeType="audio/*" />
+                <data android:scheme="http" android:mimeType="audio/*" />
+                <data android:scheme="https" android:mimeType="audio/*" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="content" android:mimeType="application/x-matroska" />
-                <data android:scheme="file" android:mimeType="application/x-matroska" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+                <data android:mimeType="application/x-matroska" />
+                <data android:mimeType="application/vnd.apple.mpegurl" />
+                <data android:mimeType="application/x-mpegurl" />
+                <data android:mimeType="application/x-mpegURL" />
+                <data android:mimeType="application/mpegurl" />
+                <data android:mimeType="application/dash+xml" />
+                <data android:mimeType="application/mp4" />
+                <data android:mimeType="application/ogg" />
+                <data android:mimeType="application/vnd.rn-realmedia" />
+                <data android:mimeType="application/vnd.ms-asf" />
+                <data android:mimeType="audio/mpegurl" />
+                <data android:mimeType="audio/x-mpegurl" />
+            </intent-filter>
+            <!-- Direct streaming protocols (IPTV / RTSP / RTMP / UDP). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="rtsp" />
+                <data android:scheme="rtmp" />
+                <data android:scheme="rtmps" />
+                <data android:scheme="mms" />
+                <data android:scheme="mmsh" />
+                <data android:scheme="rtp" />
+                <data android:scheme="udp" />
+            </intent-filter>
+            <!-- Direct HTTP(S) media/stream URLs opened without a MIME type. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+                <data android:host="*" />
+                <data android:pathPattern=".*\\.m3u8" />
+                <data android:pathPattern=".*\\.M3U8" />
+                <data android:pathPattern=".*\\.m3u" />
+                <data android:pathPattern=".*\\.mpd" />
+                <data android:pathPattern=".*\\.MPD" />
+                <data android:pathPattern=".*\\.mkv" />
+                <data android:pathPattern=".*\\.MKV" />
+                <data android:pathPattern=".*\\.mp4" />
+                <data android:pathPattern=".*\\.MP4" />
+                <data android:pathPattern=".*\\.ts" />
+                <data android:pathPattern=".*\\.TS" />
+                <data android:pathPattern=".*\\.m2ts" />
+                <data android:pathPattern=".*\\.avi" />
+                <data android:pathPattern=".*\\.webm" />
+                <data android:pathPattern=".*\\.mov" />
+                <data android:pathPattern=".*\\.flv" />
             </intent-filter>
         </activity>
         <service android:name=".AudioPlaybackService"
@@ -366,7 +427,7 @@
              showing Install, so non-.nx files are refused honestly. -->
         <activity android:name=".NxInstallActivity"
             android:exported="true"
-            android:label="Install NexPlayer module">
+            android:label="@string/nx_install_label">
             <!-- content://.../vault-1.0.3.nx with any assigned MIME -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

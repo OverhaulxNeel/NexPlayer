@@ -107,6 +107,7 @@ public class NexPlayerApp extends Application {
             getSharedPreferences("subtitle_module", MODE_PRIVATE).edit().clear().apply();
         } catch (Exception ignored) {}
         Prefs prefs = new Prefs(this);
+        AppLanguage.applySaved(this);
         // 4.1: white / dark / dimm / system (Dimm is applied per screen
         // by ThemedActivity; here only the app-wide night mode is set).
         Themes.applyNightMode(prefs.theme());

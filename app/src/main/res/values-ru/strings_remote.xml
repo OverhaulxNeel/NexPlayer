@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_remote">Пульт</string>
+    <string name="settings_remote_tab">Пульт ТВ</string>
+    <string name="settings_remote_tab_note">Показывать «Пульт» на нижней панели · отключение удалит привязанные ТВ</string>
+    <string name="remote_title">Пульт ТВ</string>
+    <string name="remote_subtitle">Управление телевизором с телефона</string>
+
+    <!-- Список сохранённых ТВ -->
+    <string name="remote_saved_head">Привязанные ТВ</string>
+    <string name="remote_empty_title">Нет привязанных ТВ</string>
+    <string name="remote_empty_note">Добавьте телевизор в той же сети Wi-Fi, чтобы управлять им с телефона.</string>
+    <string name="remote_add_tv">Добавить ТВ</string>
+    <string name="remote_add_tv_desc">Добавить телевизор</string>
+    <string name="remote_tv_row_desc">Открыть пульт для %1$s</string>
+    <string name="remote_forget_title">Удалить %1$s?</string>
+    <string name="remote_forget_note">Чтобы снова управлять этим ТВ, потребуется повторная привязка.</string>
+    <string name="remote_forget">Удалить</string>
+    <string name="remote_cancel">Отмена</string>
+
+    <!-- Добавление ТВ и привязка -->
+    <string name="remote_add_title">Добавить ТВ</string>
+    <string name="remote_searching">Поиск телевизоров…</string>
+    <string name="remote_searching_note">Убедитесь, что телевизор включён и подключён к той же сети Wi-Fi.</string>
+    <string name="remote_no_tvs_yet">Телевизоры пока не найдены. Не закрывайте экран — они появятся здесь автоматически.</string>
+    <string name="remote_manual_ip">Ввести IP-адрес</string>
+    <string name="remote_manual_ip_title">IP-адрес ТВ</string>
+    <string name="remote_manual_ip_hint">напр. 192.168.1.50</string>
+    <string name="remote_manual_ip_bad">Введите локальный IP-адрес в сети Wi-Fi, например 192.168.1.50.</string>
+    <string name="remote_continue">Продолжить</string>
+    <string name="remote_pair_waiting">Ожидание ответа от ТВ…</string>
+    <string name="remote_pair_waiting_note">Примите запрос на привязку на экране телевизора, если он появится.</string>
+    <string name="remote_pair_title">Введите код с экрана ТВ</string>
+    <string name="remote_pair_note">Привязка к %1$s</string>
+    <string name="remote_pair">Привязать</string>
+    <string name="remote_pair_failed">Не удалось выполнить привязку. Проверьте код на ТВ и повторите попытку.</string>
+    <string name="remote_pair_wrong_code">Код не совпадает с указанным на ТВ. Проверьте и введите ещё раз.</string>
+    <string name="remote_pair_unreachable">Не удалось связаться с ТВ для привязки. Убедитесь, что он включён и подключён к той же сети Wi-Fi.</string>
+    <string name="remote_pair_ec">Этот ТВ использует сертификат неподдерживаемого типа — привязка невозможна.</string>
+    <string name="remote_pair_clock">Сертификат ТВ просрочен или ещё не вступил в силу. Проверьте дату и время на телефоне и ТВ, затем повторите попытку.</string>
+    <string name="remote_tv_off">ТВ выключен — нажмите «Питание», чтобы включить его</string>
+    <string name="remote_app_launch_failed">Не удалось запустить приложение — проверьте соединение с ТВ</string>
+    <string name="remote_paired">Привязано к %1$s</string>
+    <string name="remote_save_failed">Привязка выполнена, но не удалось безопасно сохранить данные ТВ.</string>
+    <string name="remote_discovery_unavailable">Поиск ТВ пока недоступен в этой сборке.</string>
+
+    <!-- Страница пульта -->
+    <string name="remote_close_desc">Закрыть пульт</string>
+    <string name="remote_power_desc">Питание</string>
+    <string name="remote_device_desc">Выбор устройства или режима управления</string>
+    <string name="remote_open_keyboard">Открыть клавиатуру</string>
+    <string name="remote_keyboard_title">Печатайте на телефоне — текст сразу появится на ТВ</string>
+    <string name="remote_keyboard_hint">Введите текст…</string>
+    <string name="remote_done">Готово</string>
+    <string name="remote_back_desc">Назад</string>
+    <string name="remote_home_desc">Домой</string>
+    <string name="remote_mute_desc">Выключить или включить звук</string>
+    <string name="remote_play_pause_desc">Воспроизведение или пауза</string>
+    <string name="remote_vol_down_desc">Тише</string>
+    <string name="remote_vol_up_desc">Громче</string>
+    <string name="remote_dpad_desc">Крестовина. Нажмите направление или OK в центре.</string>
+    <string name="remote_touchpad_desc">Сенсорная панель. Свайп — навигация, касание — OK, касание двумя пальцами — Назад.</string>
+    <string name="remote_touchpad_hint">Свайп — навигация · Касание — OK</string>
+    <string name="remote_ok">OK</string>
+    <string name="remote_connected">Подключено</string>
+    <string name="remote_connecting">Подключение…</string>
+    <string name="remote_pair_again">Привяжите этот ТВ заново, чтобы восстановить связь</string>
+    <string name="remote_pair_again_menu">Привязать заново</string>
+    <string name="remote_not_connected">Нет соединения — нажмите любую кнопку для переподключения</string>
+
+    <!-- Меню устройства -->
+    <string name="remote_menu_select">Выбрать устройство</string>
+    <string name="remote_menu_disconnect">Отключиться</string>
+    <string name="remote_menu_swipe">Сенсорная панель</string>
+    <string name="remote_menu_dpad">Крестовина (D-pad)</string>
+    <string name="remote_waking">Включение ТВ…</string>
+    <string name="remote_wake_failed">Не удалось отправить сигнал пробуждения — проверьте Wi-Fi</string>
+    <string name="remote_tv_menu_mac">Wake-on-LAN (MAC-адрес)</string>
+    <string name="remote_mac_title">Wake-on-LAN для %1$s</string>
+    <string name="remote_mac_note">Укажите MAC-адрес телевизора (его можно посмотреть в списке устройств роутера), чтобы кнопка «Питание» выводила ТВ из спящего режима. На ТВ также должен быть включён сетевой режим ожидания (Wake-on-LAN). Оставьте поле пустым, чтобы удалить.</string>
+    <string name="remote_mac_hint">AA:BB:CC:DD:EE:FF</string>
+    <string name="remote_mac_bad">Неверный формат MAC-адреса.</string>
+    <string name="remote_mac_saved">MAC-адрес Wake-on-LAN сохранён</string>
+    <string name="remote_mac_cleared">MAC-адрес Wake-on-LAN удалён</string>
+    <string name="settings_remote_off_title">Отключить Пульт ТВ?</string>
+    <string name="settings_remote_off_msg">Все привязанные телевизоры и ключи привязки будут удалены. В следующий раз их придётся привязать заново.</string>
+    <string name="settings_remote_off_confirm">Отключить</string>
+    <string name="remote_apps_desc">Открыть приложения</string>
+    <string name="remote_apps_panel_desc">Приложения</string>
+    <string name="remote_apps_close_desc">Закрыть приложения</string>
+    <string name="remote_app_crunchyroll">Crunchyroll</string>
+    <string name="remote_app_youtube">YouTube</string>
+    <string name="remote_app_nexplayer">NexPlayer</string>
+    <string name="remote_app_crunchyroll_desc">Запустить Crunchyroll на ТВ</string>
+    <string name="remote_app_youtube_desc">Запустить YouTube на ТВ</string>
+    <string name="remote_app_nexplayer_desc">Запустить NexPlayer на ТВ</string>
+
+    <!-- Уведомление пульта -->
+    <string name="remote_grace_channel">Пульт ТВ</string>
+    <string name="remote_grace_channel_desc">Питание, пауза и беззвучный режим для ТВ прямо из шторки уведомлений</string>
+    <string name="remote_grace_notif_title">Пульт ТВ</string>
+    <string name="remote_grace_notif_text">%1$s · нажмите, чтобы открыть пульт</string>
+    <string name="remote_grace_notif_text_generic">Нажмите, чтобы открыть пульт</string>
+</resources>

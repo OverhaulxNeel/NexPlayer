@@ -74,7 +74,7 @@ public class AboutActivity extends ThemedActivity {
         row(R.id.rowLog, R.string.about_log,
                 DebugLog.hasSaveable(this) ? "vlc.log" : "",
                 v -> shareLog());
-        row(R.id.rowSaveLog, R.string.about_log_save, "Downloads",
+        row(R.id.rowSaveLog, R.string.about_log_save, getString(R.string.about_downloads),
                 v -> saveLog());
     }
 

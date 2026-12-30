@@ -44,10 +44,10 @@ public class SettingsActivity extends SettingsRemoteChunk {
     private static final String[] HW_VALUES = {"full", "decoding", "auto", "disabled"};
     private static final int[] HW_LABELS = {R.string.settings_hw_full, R.string.settings_hw_decoding,
             R.string.settings_hw_auto, R.string.settings_hw_disabled};
-    private static final String[] LANG_VALUES = {"en", "ja", "de", "fr", "es", "none"};
-    private static final int[] LANG_LABELS = {R.string.settings_lang_en, R.string.settings_lang_ja,
-            R.string.settings_lang_de, R.string.settings_lang_fr, R.string.settings_lang_es,
-            R.string.settings_lang_none};
+    private static final String[] LANG_VALUES = {"en", "ru", "ja", "de", "fr", "es", "none"};
+    private static final int[] LANG_LABELS = {R.string.settings_lang_en, R.string.settings_lang_ru,
+            R.string.settings_lang_ja, R.string.settings_lang_de, R.string.settings_lang_fr,
+            R.string.settings_lang_es, R.string.settings_lang_none};
     private static final String[] SUB_VALUES = {"small", "medium", "large"};
     private static final int[] SUB_LABELS = {R.string.settings_sub_small, R.string.settings_sub_medium,
             R.string.settings_sub_large};
@@ -93,6 +93,7 @@ public class SettingsActivity extends SettingsRemoteChunk {
 
         // Appearance — segmented theme control.
         wireTheme();
+        wireAppLanguage();
         valueRow(R.id.rowIcons, R.string.settings_icons,
                 R.string.settings_icons_note, new Runnable() {
             @Override public void run() {
@@ -124,11 +125,10 @@ public class SettingsActivity extends SettingsRemoteChunk {
                         .installedCount(SettingsActivity.this);
                 if (installed > 0) {
                     new AlertDialog.Builder(SettingsActivity.this)
-                            .setTitle("Modules still installed")
-                            .setMessage(installed + " module(s) are installed. "
-                                    + "Delete them in the Modules section first, "
-                                    + "then turn the Modules tab off.")
-                            .setPositiveButton("OK", (d, w) -> recreate())
+                            .setTitle(R.string.settings_modules_installed_title)
+                            .setMessage(getResources().getQuantityString(
+                                    R.plurals.settings_modules_installed_msg, installed, installed))
+                            .setPositiveButton(android.R.string.ok, (d, w) -> recreate())
                             .setOnCancelListener(d -> recreate())
                             .show();
                     return;
@@ -283,6 +283,26 @@ public class SettingsActivity extends SettingsRemoteChunk {
         refresh();
     }
 
+    /** App interface language picker, shared by Regular and Remote modes. */
+    @Override protected void wireAppLanguage() {
+        valueRow(R.id.rowAppLanguage, R.string.settings_app_lang,
+                R.string.settings_app_lang_note, new Runnable() {
+            @Override public void run() {
+                choose(R.string.settings_app_lang, AppLanguage.LABELS,
+                        AppLanguage.indexOf(AppLanguage.current(SettingsActivity.this)),
+                        new Choice() {
+                    @Override public void pick(int i) {
+                        String chosen = AppLanguage.VALUES[i];
+                        if (chosen.equals(AppLanguage.current(SettingsActivity.this))) return;
+                        AppLanguage.set(SettingsActivity.this, chosen);
+                    }
+                });
+            }
+        });
+        setValue(R.id.rowAppLanguage,
+                getString(AppLanguage.labelRes(AppLanguage.current(this))));
+    }
+
     /** Segmented theme control, shared by both modes. */
     protected void wireTheme() {
         for (int i = 0; i < THEME_IDS.length; i++) {
@@ -424,6 +444,8 @@ public class SettingsActivity extends SettingsRemoteChunk {
     }
 
     private void refresh() {
+        setValue(R.id.rowAppLanguage,
+                getString(AppLanguage.labelRes(AppLanguage.current(this))));
         setValue(R.id.rowIcons, getString(AppIcons.labelRes(prefs.appIcon())));
         setValue(R.id.rowHw, getString(HW_LABELS[indexOf(HW_VALUES, prefs.hwAccel(), 0)]));
         String a = langName(prefs.prefAudioLang()), s = langName(prefs.prefSubLang());
@@ -598,19 +620,16 @@ public class SettingsActivity extends SettingsRemoteChunk {
      *  in the browser. */
     private void showModulesRepoPopup() {
         new AlertDialog.Builder(this)
-                .setTitle("Modules")
-                .setMessage("Official modules can be found in the official "
-                        + "NexPlayer module repo.\n\nYou can also add a .nx "
-                        + "module file with Install module in the Modules section, or open "
-                        + "a .nx file with NexPlayer.")
-                .setNegativeButton("Visit repo", (d, w) -> {
+                .setTitle(R.string.settings_modules_repo_title)
+                .setMessage(R.string.settings_modules_repo_msg)
+                .setNegativeButton(R.string.module_visit_repo, (d, w) -> {
                     try {
                         startActivity(new Intent(Intent.ACTION_VIEW,
                                 android.net.Uri.parse(
                                 "https://github.com/OverhaulxNeel/NexPlayerModules")));
                     } catch (Exception ignored) {}
                 })
-                .setPositiveButton("OK", null)
+                .setPositiveButton(android.R.string.ok, null)
                 .show();
     }
 

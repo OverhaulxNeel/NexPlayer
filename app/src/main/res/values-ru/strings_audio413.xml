@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_quality_lossless">Lossless</string>
+    <string name="audio_quality_bit_depth">%1$d бит</string>
+    <string name="audio_quality_sample_rate">%1$s кГц</string>
+    <string name="audio_quality_bitrate">%1$d кбит/с</string>
+    <string name="audio_quality_row">Качество аудио</string>
+</resources>

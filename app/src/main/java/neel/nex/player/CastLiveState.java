@@ -1,5 +1,7 @@
 package neel.nex.player;
 
+import android.content.Context;
+
 /** Live Cast state renderer (6.0.2): the ONE place that
  *  turns an engine snapshot stage into what every surface
  *  shows — portrait controller icon/label and media
@@ -33,6 +35,14 @@ final class CastLiveState {
                 || "buffering".equals(stage);
     }
 
+    static String label(Context ctx, String stage) {
+        if (ctx == null) return label(stage);
+        if (playing(stage)) return ctx.getString(R.string.audio_pause);
+        if ("ended".equals(stage)) return ctx.getString(R.string.cast_replay);
+        if ("error".equals(stage)) return ctx.getString(R.string.cast_retry);
+        return ctx.getString(R.string.audio_play);
+    }
+
     /** Controller content description for the stage. */
     static String label(String stage) {
         if (playing(stage)) return "Pause";
@@ -41,9 +51,38 @@ final class CastLiveState {
         return "Play";
     }
 
+    static String notificationLabel(Context ctx, String stage) {
+        if (ctx == null) return notificationLabel(stage);
+        return ctx.getString(playing(stage) ? R.string.audio_pause : R.string.audio_play);
+    }
+
     /** Notification action label for the stage. */
     static String notificationLabel(String stage) {
         return playing(stage) ? "Pause" : "Play";
+    }
+
+    static String controllerLine(Context ctx, String stage, String device,
+                                 String errorFirstLine) {
+        if (ctx == null) return controllerLine(stage, device, errorFirstLine);
+        switch (stage == null ? "" : stage) {
+            case "loading":
+                return ctx.getString(R.string.cast_state_connecting_to, device);
+            case "buffering":
+                return ctx.getString(R.string.cast_state_buffering_on, device);
+            case "playing": return ctx.getString(R.string.cast_state_playing_on, device);
+            case "paused": return ctx.getString(R.string.cast_state_paused_on, device);
+            case "ended": return ctx.getString(R.string.cast_state_finished_on, device);
+            case "error":
+                return errorFirstLine == null
+                        || errorFirstLine.isEmpty()
+                        ? ctx.getString(R.string.cast_state_failed_on, device)
+                        : errorFirstLine;
+            case "device-lost": return ctx.getString(R.string.cast_state_tv_disconnected);
+            case "idle": case "discovering":
+                return ctx.getString(R.string.cast_state_disconnected);
+            default:
+                return ctx.getString(R.string.cast_state_connected_renderer, device);
+        }
     }
 
     /** Controller state-line wording for a snapshot. */

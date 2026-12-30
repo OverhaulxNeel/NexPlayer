@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_videos_tab">Вкладка «Видео»</string>
+    <string name="settings_videos_tab_note">Показывать «Все видео» на нижней панели и поиск на Главной</string>
+</resources>

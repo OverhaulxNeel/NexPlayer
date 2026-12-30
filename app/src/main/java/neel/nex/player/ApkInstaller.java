@@ -147,10 +147,9 @@ public class ApkInstaller  extends ApkPromptChunk {
         // M19/B-09: stated-size cap before a byte moves.
         if (!apkSizeAllowed(item.size)) {
             new AlertDialog.Builder(activity)
-                    .setTitle("Install " + item.name + "?")
-                    .setMessage("This file is " + MediaItem.formatSize(item.size)
-                            + " — larger than the " + MediaItem.formatSize(MAX_APK_BYTES)
-                            + " limit for an APK download, so it will not be downloaded.")
+                    .setTitle(activity.getString(R.string.apk_install_confirm_title, item.name))
+                    .setMessage(activity.getString(R.string.apk_install_too_large,
+                            MediaItem.formatSize(item.size), MediaItem.formatSize(MAX_APK_BYTES)))
                     .setPositiveButton(android.R.string.ok, null)
                     .setOnDismissListener(d -> releaseInstall())
                     .show();
@@ -269,7 +268,8 @@ public class ApkInstaller  extends ApkPromptChunk {
                     diag("Download: FAILED — " + errText(e));
                     diagStep = "download";
                     diagError = errText(e);
-                    error = cancelled.get() ? "Download cancelled."
+                    error = cancelled.get()
+                            ? activity.getString(R.string.apk_download_cancelled)
                             : classifyError(activity, e);
                     if (staging != null) { try { staging.delete(); } catch (Exception ignored) {} }
                     installUri = null;
@@ -305,7 +305,7 @@ public class ApkInstaller  extends ApkPromptChunk {
                         // before anything is published/installed.
                         final boolean[] installChosen = {false};
                         new AlertDialog.Builder(activity)
-                                .setTitle("Install this APK?")
+                                .setTitle(R.string.apk_install_this_title)
                                 .setOnDismissListener(d -> {
                                     if (!installChosen[0]) {
                                         if (fStaging != null) {
@@ -315,12 +315,10 @@ public class ApkInstaller  extends ApkPromptChunk {
                                         releaseInstall();
                                     }
                                 })
-                                .setMessage("File: " + neel.nex.player
-                                        .modules.host.NxPackage
-                                        .sanitizeForDisplay(item.name, 128)
-                                        + "\n" + fIdentity
-                                        + "\n\nThis opens the Android installer. "
-                                        + "NexPlayer will not install anything by itself.")
+                                .setMessage(activity.getString(R.string.apk_install_this_msg,
+                                        neel.nex.player.modules.host.NxPackage
+                                                .sanitizeForDisplay(item.name, 128),
+                                        fIdentity))
                                 .setNegativeButton(android.R.string.cancel, (d, w) -> {
                                     if (fStaging != null) {
                                         try { fStaging.delete(); } catch (Exception ignored) {}
@@ -479,17 +477,19 @@ public class ApkInstaller  extends ApkPromptChunk {
             } catch (PackageManager.NameNotFoundException notInstalled) {
                 // New app: signerNote covers it.
             }
-            return "App: " + neel.nex.player.modules.host
-                            .NxPackage.sanitizeForDisplay(label, 64)
-                    + "\nPackage: " + info.packageName
-                    + "\nVersion: " + (info.versionName == null ? "?"
+            String signer = activity.getString(
+                    !installed ? R.string.apk_signer_new
+                            : sameSigner ? R.string.apk_signer_same
+                            : R.string.apk_signer_diff);
+            return activity.getString(R.string.apk_identity_full,
+                    neel.nex.player.modules.host.NxPackage.sanitizeForDisplay(label, 64),
+                    info.packageName,
+                    info.versionName == null ? "?"
                             : neel.nex.player.modules.host.NxPackage
-                                    .sanitizeForDisplay(
-                                            info.versionName, 32))
-                    + " (" + vc + ")"
-                    + "\nSigner: " + signerNote(samePkg, installed, sameSigner);
+                                    .sanitizeForDisplay(info.versionName, 32),
+                    vc, signer);
         } catch (Exception e) {
-            return "Package: " + info.packageName;
+            return activity.getString(R.string.apk_identity_package, info.packageName);
         }
     }
 

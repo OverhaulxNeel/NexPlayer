@@ -197,6 +197,16 @@ abstract class PlayerStateChunk extends AppCompatActivity {
      *  The descriptor stays open for the whole playback and is
      *  closed when the player is rebuilt or destroyed. */
     protected ParcelFileDescriptor externalPfd;
+    /** External stream metadata handed off from OpenWithActivity
+     *  (LAMPA / TorrServe / MX Player / VLC protocol). */
+    protected long externalStartPosMs = -1;
+    protected String externalUserAgent = "";
+    protected String externalReferer = "";
+    protected ArrayList<String> externalPlaylistUris;
+    protected ArrayList<String> externalPlaylistTitles;
+    protected int externalPlaylistIndex = -1;
+    protected boolean externalPlaybackCompleted = false;
+    protected boolean externalResultSet = false;
     /** True between onPause and onResume — background callbacks
      *  (track-switch resume, seek preview, Playing) must never
      *  restart playback while the user is away. */

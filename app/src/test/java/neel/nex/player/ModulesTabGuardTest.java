@@ -79,9 +79,11 @@ public class ModulesTabGuardTest {
         assertFalse(manifest.contains("VaultActivity"));
         // Toggle off blocked while modules installed.
         String settings = read("src/main/java/neel/nex/player/SettingsActivity.java");
+        String extraStrings = read("src/main/res/values/strings_extra.xml");
         assertTrue(settings.contains("installedCount"));
-        assertTrue(settings.contains("Modules still installed"));
-        assertTrue(settings.contains("Delete them in the Modules section first"));
+        assertTrue(settings.contains("R.string.settings_modules_installed_title"));
+        assertTrue(extraStrings.contains("Modules still installed"));
+        assertTrue(extraStrings.contains("Delete them in the Modules section first"));
         // Delete runs module onRemove before file deletion.
         String modules = read("src/main/java/neel/nex/player/ModulesActivity.java");
         assertTrue(modules.contains("l.module.onRemove"));
@@ -118,10 +120,13 @@ public class ModulesTabGuardTest {
         assertTrue(detail.contains("R.color.nex_red"));
         // Detail: one primary Open button, real feature switches,
         // Delete inside.
-        assertTrue(detail.contains("\"Open \" + l.manifest.name"));
+        String extraStrings = read("src/main/res/values/strings_extra.xml");
+        assertTrue(detail.contains("R.string.module_detail_open"));
+        assertTrue(extraStrings.contains(">Open %1$s<"));
         assertTrue(detail.contains("R.drawable.btn_primary"));
         assertTrue(detail.contains("ModuleFeatureStore.set"));
-        assertTrue(detail.contains("\"Delete module\""));
+        assertTrue(detail.contains("R.string.module_detail_delete"));
+        assertTrue(extraStrings.contains(">Delete module<"));
         assertTrue(detail.contains("actions.delete(l)"));
         // List wires rows to detail; back returns to list.
         assertTrue(modules.contains("ModuleRowView.build"));
@@ -284,9 +289,11 @@ public class ModulesTabGuardTest {
 
     @Test public void repoPopupOnEnableRealLink() throws Exception {
         String settings = read("src/main/java/neel/nex/player/SettingsActivity.java");
+        String extraStrings = read("src/main/res/values/strings_extra.xml");
         assertTrue(settings.contains("showModulesRepoPopup()"));
-        assertTrue(settings.contains("Official modules can be found in the official"));
-        assertTrue(settings.contains("\"Visit repo\""));
+        assertTrue(settings.contains("R.string.settings_modules_repo_msg"));
+        assertTrue(extraStrings.contains("Official modules can be found in the official"));
+        assertTrue(settings.contains("R.string.module_visit_repo"));
         assertTrue(settings.contains("Intent.ACTION_VIEW"));
         assertTrue(settings.contains("https://github.com/OverhaulxNeel/NexPlayerModules"));
     }
@@ -303,8 +310,10 @@ public class ModulesTabGuardTest {
         assertTrue(manifest.contains("android.intent.action.SEND"));
         assertFalse(manifest.contains("android:scheme=\"file\" android:host"));
         String act = read("src/main/java/neel/nex/player/NxInstallActivity.java");
+        String extraStrings = read("src/main/res/values/strings_extra.xml");
         assertTrue(act.contains("modulesTabShown()"));
-        assertTrue(act.contains("Enable the Modules tab"));
+        assertTrue(act.contains("R.string.nx_install_disabled"));
+        assertTrue(extraStrings.contains("Enable the Modules tab"));
         assertTrue(act.contains("HomeActivity.class"));
         assertTrue(act.contains("ModuleLoader.install"));
         assertTrue(act.contains("Intent.EXTRA_STREAM"));

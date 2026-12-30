@@ -106,8 +106,8 @@ final class CastScreen {
         LinearLayout.LayoutParams htp = CastUi.weight();
         htp.leftMargin = CastUi.dp(a, 14);
         headerTexts.setLayoutParams(htp);
-        headerTexts.addView(CastUi.text(a, "Cast", 24, p.text, true));
-        TextView sub = CastUi.text(a, "Chromecast / built-in TV cast",
+        headerTexts.addView(CastUi.text(a, a.getString(R.string.cast_name), 24, p.text, true));
+        TextView sub = CastUi.text(a, a.getString(R.string.cast_subtitle),
                 14, p.secondary, false);
         sub.setPadding(0, CastUi.dp(a, 2), 0, 0);
         headerTexts.addView(sub);
@@ -121,11 +121,11 @@ final class CastScreen {
         col.addView(r.status);
 
         // TV list
-        col.addView(CastUi.section(a, p, "TV"));
+        col.addView(CastUi.section(a, p, a.getString(R.string.cast_section_tv)));
         r.devices = new LinearLayout(a);
         r.devices.setOrientation(LinearLayout.VERTICAL);
         col.addView(r.devices, CastUi.full());
-        LinearLayout searchRow = CastUi.row(a, p, col, "Search again",
+        LinearLayout searchRow = CastUi.row(a, p, col, a.getString(R.string.cast_search_again),
                 null, chevron(a, p));
         r.searchLabel = (TextView) searchRow.findViewWithTag("row-title");
         searchRow.setClickable(true);
@@ -135,7 +135,7 @@ final class CastScreen {
         // Now playing (remote), visible while a session lives.
         r.nowPlaying = new LinearLayout(a);
         r.nowPlaying.setOrientation(LinearLayout.VERTICAL);
-        r.nowPlaying.addView(CastUi.section(a, p, "Now playing"));
+        r.nowPlaying.addView(CastUi.section(a, p, a.getString(R.string.cast_section_now_playing)));
         r.npTitle = CastUi.text(a, "", 16, p.text, true);
         r.nowPlaying.addView(r.npTitle);
         r.npState = CastUi.text(a, "", 13, p.secondary, false);
@@ -160,7 +160,7 @@ final class CastScreen {
         LinearLayout.LayoutParams blp = CastUi.full();
         blp.topMargin = CastUi.dp(a, 14);
         buttons.setLayoutParams(blp);
-        r.playPause = CastUi.soft(a, p, "Pause");
+        r.playPause = CastUi.soft(a, p, a.getString(R.string.audio_pause));
         r.playPause.setOnClickListener(v -> {
             if (CastUtil.canPause(mod.playerState()))
                 mod.controlPause();
@@ -168,7 +168,7 @@ final class CastScreen {
                 mod.controlPlay();
         });
         buttons.addView(r.playPause, CastUi.weight());
-        TextView stop = CastUi.soft(a, p, "Stop");
+        TextView stop = CastUi.soft(a, p, a.getString(R.string.audio_stop));
         LinearLayout.LayoutParams stopLp = CastUi.weight();
         stopLp.leftMargin = CastUi.dp(a, 12);
         stop.setLayoutParams(stopLp);
@@ -178,23 +178,7 @@ final class CastScreen {
         col.addView(r.nowPlaying, CastUi.full());
 
         TextView guide = CastUi.text(a,
-                "Tap the cast icon in any header, pick "
-                        + "your TV in Displays, then play any file "
-                        + "normally (or use Send to TV in a file's "
-                        + "menu) \u2014 it plays on the TV instead "
-                        + "of this phone, with portrait cast "
-                        + "controls and a media notification. "
-                        + "DISCONNECT there (or Stop here) "
-                        + "returns to local playback.\n\n"
-                        + "The TV needs Chromecast built-in (or a "
-                        + "Chromecast plugged in), on the same Wi-Fi "
-                        + "as this phone. Files play as-is "
-                        + "when the TV supports them; otherwise the "
-                        + "phone converts on the way, which can "
-                        + "buffer (4K especially) and uses battery. "
-                        + "DRM streams and Vault files can't be "
-                        + "cast. A same-name .vtt subtitle next to "
-                        + "a local or network file is sent too.",
+                a.getString(R.string.cast_guide),
                 13, p.secondary, false);
         LinearLayout.LayoutParams glp = CastUi.full();
         glp.topMargin = CastUi.dp(a, 26);
@@ -207,13 +191,13 @@ final class CastScreen {
         // file is absent/empty — updateLastError() owns it.
         r.lastErrorBox = new LinearLayout(a);
         r.lastErrorBox.setOrientation(LinearLayout.VERTICAL);
-        r.lastErrorBox.addView(CastUi.section(a, p, "Last error"));
+        r.lastErrorBox.addView(CastUi.section(a, p, a.getString(R.string.cast_section_last_error)));
         r.lastErrorText = CastUi.text(a, "", 12, p.text, false);
         r.lastErrorText.setTypeface(
                 android.graphics.Typeface.MONOSPACE);
         r.lastErrorText.setTextIsSelectable(true);
         r.lastErrorBox.addView(r.lastErrorText, CastUi.full());
-        TextView copyError = CastUi.soft(a, p, "Copy last error");
+        TextView copyError = CastUi.soft(a, p, a.getString(R.string.cast_copy_last_error));
         LinearLayout.LayoutParams copyLp = CastUi.full();
         copyLp.topMargin = CastUi.dp(a, 12);
         copyError.setLayoutParams(copyLp);
@@ -229,14 +213,14 @@ final class CastScreen {
             clipboard.setPrimaryClip(SecUtil.sensitiveClip(
                     "Cast last error", text));
             android.widget.Toast.makeText(a,
-                    "Last error copied",
+                    R.string.cast_last_error_copied,
                     android.widget.Toast.LENGTH_SHORT).show();
         });
         r.lastErrorBox.addView(copyError);
         r.lastErrorBox.setVisibility(View.GONE);
         col.addView(r.lastErrorBox, CastUi.full());
 
-        col.addView(CastUi.section(a, p, "Diagnostics"));
+        col.addView(CastUi.section(a, p, a.getString(R.string.cast_section_diagnostics)));
         r.diag = CastUi.text(a, "", 12, p.secondary, false);
         r.diag.setTypeface(android.graphics.Typeface.MONOSPACE);
         r.diag.setOnLongClickListener(v -> {
@@ -245,7 +229,7 @@ final class CastScreen {
         });
         col.addView(r.diag, CastUi.full());
         TextView diagHint = CastUi.text(a,
-                "Long-press diagnostics to copy.", 12,
+                a.getString(R.string.cast_diag_hint), 12,
                 p.secondary, false);
         diagHint.setPadding(0, CastUi.dp(a, 6), 0, 0);
         col.addView(diagHint, CastUi.full());
@@ -308,7 +292,8 @@ final class CastScreen {
         if (r.diag != null) r.diag.setText(mod.log.text());
         updateDevices(r, mod);
         r.searchLabel.setText(mod.searching() && !mod.hasSession()
-                ? "Searching\u2026" : "Search again");
+                ? r.activity.getString(R.string.cast_searching)
+                : r.activity.getString(R.string.cast_search_again));
 
         boolean showNp = mod.hasSession();
         r.nowPlaying.setVisibility(showNp ? View.VISIBLE : View.GONE);
@@ -316,7 +301,7 @@ final class CastScreen {
             // Title is the file; TV name lives in state line.
             r.npTitle.setText(!mod.castingTitle.isEmpty()
                     ? mod.castingTitle : mod.deviceName());
-            r.npState.setText(stateLine(mod));
+            r.npState.setText(stateLine(r.activity, mod));
             long durMs = mod.durationMs();
             long posMs = mod.positionMs();
             if (!r.npDragging) {
@@ -328,8 +313,9 @@ final class CastScreen {
                     CastUtil.canSeek(mod.playerState(), durMs));
             r.npDur.setText(durMs > 0 ? "-" + CastUtil.time(
                     Math.max(0, durMs - posMs)) : "0:00");
-            r.playPause.setText(
-                    CastUtil.playPauseLabel(mod.playerState()));
+            r.playPause.setText(CastUtil.canPause(mod.playerState())
+                    ? r.activity.getString(R.string.audio_pause)
+                    : r.activity.getString(R.string.audio_play));
             boolean ppEnabled = CastUtil.playPauseEnabled(
                     mod.playerState());
             r.playPause.setEnabled(ppEnabled);
@@ -395,6 +381,37 @@ final class CastScreen {
     /** VLC wording: Connected to renderer '<name>' from
      *  connect, Connecting while loading, Buffering/Playing
      *  once the receiver session is real. */
+    static String stateLine(Context ctx, CastHostState mod) {
+        if (ctx == null) return stateLine(mod);
+        String device = mod.deviceName();
+        if (mod.selecting && !CastUtil.isSelectedPlus(mod.playerState()))
+            return ctx.getString(R.string.cast_state_connecting_to, device);
+        switch (mod.playerState()) {
+            case "selected":
+                return ctx.getString(R.string.cast_state_connected_play, device);
+            case "loading":
+                return ctx.getString(R.string.cast_state_connecting_to, device);
+            case "buffering":
+                return ctx.getString(R.string.cast_state_buffering_on, device);
+            case "playing":
+                return ctx.getString(R.string.cast_state_playing_on, device);
+            case "paused":
+                return ctx.getString(R.string.cast_state_paused_on, device);
+            case "ended":
+                return ctx.getString(R.string.cast_state_finished_on, device);
+            case "error":
+                return mod.detailLine.isEmpty()
+                        ? ctx.getString(R.string.cast_state_failed_on, device)
+                        : mod.detailLine;
+            case "device-lost":
+                return ctx.getString(R.string.cast_state_tv_disconnected);
+            case "discovering":
+                return ctx.getString(R.string.cast_searching_tvs);
+            default:
+                return ctx.getString(R.string.cast_state_connected_play, device);
+        }
+    }
+
     static String stateLine(CastHostState mod) {
         String device = mod.deviceName();
         if (mod.selecting && !CastUtil.isSelectedPlus(mod.playerState()))
@@ -427,19 +444,19 @@ final class CastScreen {
         }
     }
 
-    private static String deviceStateWord(CastHostState mod) {
+    private static String deviceStateWord(Context ctx, CastHostState mod) {
         if (mod.selecting
                 && !CastUtil.isSelectedPlus(mod.playerState()))
-            return "Connecting\u2026";
+            return ctx.getString(R.string.cast_state_connecting);
         switch (mod.playerState()) {
-            case "loading": return "Connecting\u2026";
-            case "buffering": return "Buffering\u2026";
-            case "playing": return "Playing";
-            case "paused": return "Paused";
-            case "ended": return "Finished";
-            case "error": return "Error";
-            case "device-lost": return "Disconnected";
-            default: return "Connected";
+            case "loading": return ctx.getString(R.string.cast_state_connecting);
+            case "buffering": return ctx.getString(R.string.cast_state_buffering);
+            case "playing": return ctx.getString(R.string.cast_state_playing);
+            case "paused": return ctx.getString(R.string.cast_state_paused);
+            case "ended": return ctx.getString(R.string.cast_state_finished);
+            case "error": return ctx.getString(R.string.cast_state_error);
+            case "device-lost": return ctx.getString(R.string.cast_state_disconnected);
+            default: return ctx.getString(R.string.cast_state_connected);
         }
     }
 
@@ -460,8 +477,8 @@ final class CastScreen {
         r.devices.removeAllViews();
         if (devices.isEmpty()) {
             TextView empty = CastUi.text(a, mod.searching()
-                    ? "Searching for TVs\u2026"
-                    : CastUtil.NO_DEVICE_GUIDE, 14, p.secondary, false);
+                    ? a.getString(R.string.cast_searching_tvs)
+                    : a.getString(R.string.cast_no_device_guide), 14, p.secondary, false);
             empty.setPadding(0, CastUi.dp(a, 10), 0, CastUi.dp(a, 12));
             r.devices.addView(empty);
             r.devices.addView(CastUi.hairline(a, p));
@@ -479,7 +496,7 @@ final class CastScreen {
             String type = CastUtil.nz(d.type).isEmpty()
                     ? "Chromecast" : d.type;
             String subtitle = isSelected
-                    ? type + " \u00b7 " + deviceStateWord(mod)
+                    ? type + " \u00b7 " + deviceStateWord(a, mod)
                     : type;
             LinearLayout row = CastUi.row(a, p, r.devices, d.name,
                     subtitle, trailing);

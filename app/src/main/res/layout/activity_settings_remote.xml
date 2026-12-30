@@ -73,6 +73,8 @@
                     android:clickable="true" android:focusable="true" android:foreground="@drawable/ripple_r9"/>
             </LinearLayout>
         </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/nexDivider"/>
+        <include android:id="@+id/rowAppLanguage" layout="@layout/item_setting_row"/>
         </LinearLayout>
 
         <TextView style="@style/NexText.GroupHead"

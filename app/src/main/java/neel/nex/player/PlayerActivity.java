@@ -78,6 +78,7 @@ public class PlayerActivity extends PlayerLifecycleChunk {
      *  landscape player — the same left-side flash in
      *  reverse. */
     @Override public void finish() {
+        setExternalPlaybackResult();
         // Exit under black: cover instantly so rotation-back
         // never shows a rotated slice; browser returns veiled
         // and fades in (ThemedActivity.showPlayerVeil).
@@ -578,12 +579,45 @@ public class PlayerActivity extends PlayerLifecycleChunk {
         // 4.1: Play from start — skip the one resume seek.
         seekedToResume = intent.getBooleanExtra(EXTRA_FROM_START, false);
         externalOpen = false;
+        externalStartPosMs = -1;
+        externalUserAgent = "";
+        externalReferer = "";
+        externalPlaylistUris = null;
+        externalPlaylistTitles = null;
+        externalPlaylistIndex = -1;
+        externalPlaybackCompleted = false;
+        externalResultSet = false;
         if ((playUri == null || playUri.isEmpty())
                 && Intent.ACTION_VIEW.equals(intent.getAction())
                 && intent.getData() != null) {
             Uri data = intent.getData();
             externalOpen = true;
             playUri = data.toString();
+            ExternalStreamIntent.Parsed ext = ExternalStreamIntent.take(playUri);
+            if (ext != null) {
+                if (!ext.title.isEmpty()) title = ext.title;
+                if (ext.positionMs >= 0) {
+                    externalStartPosMs = ext.positionMs;
+                    if (ext.positionMs == 0) seekedToResume = true;
+                }
+                externalUserAgent = ext.userAgent;
+                externalReferer = ext.referer;
+                if (ext.subtitles != null && !ext.subtitles.isEmpty()) {
+                    subtitleUris = new java.util.ArrayList<>(ext.subtitles);
+                }
+                if (ext.playlistIndex >= 0 && ext.playlistUris != null
+                        && ext.playlistUris.size() > 1) {
+                    externalPlaylistUris = ext.playlistUris;
+                    externalPlaylistTitles = ext.playlistTitles;
+                    externalPlaylistIndex = ext.playlistIndex;
+                    if ((title == null || title.isEmpty())
+                            && ext.playlistTitles != null
+                            && ext.playlistIndex < ext.playlistTitles.size()) {
+                        String pt = ext.playlistTitles.get(ext.playlistIndex);
+                        if (pt != null && !pt.isEmpty()) title = pt;
+                    }
+                }
+            }
             if (title == null || title.isEmpty()) title = externalTitle(data);
             if (folderUri.isEmpty() && "file".equals(data.getScheme())
                     && data.getPath() != null) {
@@ -631,7 +665,19 @@ public class PlayerActivity extends PlayerLifecycleChunk {
             }
         }
         String seg = data.getLastPathSegment();
-        return seg == null ? "" : seg;
+        if (seg != null && !seg.isEmpty()
+                && !"stream".equalsIgnoreCase(seg)
+                && !"play".equalsIgnoreCase(seg)) {
+            return ExternalStreamIntent.sanitizeTitle(seg);
+        }
+        try {
+            String qt = data.getQueryParameter("title");
+            if (qt != null && !qt.trim().isEmpty()) {
+                return ExternalStreamIntent.sanitizeTitle(qt);
+            }
+        } catch (Exception ignored) {}
+        String host = data.getHost();
+        return host == null ? "" : ExternalStreamIntent.sanitizeTitle(host);
     }
 
     /** Title, sub line and Next-episode pill for the current item.
@@ -657,10 +703,76 @@ public class PlayerActivity extends PlayerLifecycleChunk {
                 PlaybackLauncher.playNextRequested = true;
                 finish();
             });
+        } else if (externalPlaylistUris != null && externalPlaylistIndex >= 0
+                && externalPlaylistIndex + 1 < externalPlaylistUris.size()) {
+            int nextIdx = externalPlaylistIndex + 1;
+            String extNextTitle = (externalPlaylistTitles != null
+                    && nextIdx < externalPlaylistTitles.size()
+                    && externalPlaylistTitles.get(nextIdx) != null
+                    && !externalPlaylistTitles.get(nextIdx).isEmpty())
+                    ? externalPlaylistTitles.get(nextIdx)
+                    : getString(R.string.player_next_episode);
+            btnNext.setVisibility(View.VISIBLE);
+            btnNext.setContentDescription(getString(R.string.player_next_episode_desc, extNextTitle));
+            btnNext.setOnClickListener(v -> playNextExternalEpisode());
         } else {
             btnNext.setVisibility(View.GONE);
             btnNext.setOnClickListener(null);
         }
+    }
+
+    /** Advance in-place to the next item of an external playlist (LAMPA / TorrServe). */
+    private void playNextExternalEpisode() {
+        if (externalPlaylistUris == null || externalPlaylistIndex < 0
+                || externalPlaylistIndex + 1 >= externalPlaylistUris.size()) return;
+        savePosition();
+        externalPlaylistIndex++;
+        playUri = externalPlaylistUris.get(externalPlaylistIndex);
+        String nextName = (externalPlaylistTitles != null
+                && externalPlaylistIndex < externalPlaylistTitles.size())
+                ? externalPlaylistTitles.get(externalPlaylistIndex) : "";
+        title = (nextName != null && !nextName.isEmpty())
+                ? nextName : externalTitle(Uri.parse(playUri));
+        historyKey = SmbClient.stripCredentials(playUri);
+        externalStartPosMs = 0;
+        seekedToResume = true;
+        prefTracksApplied = false;
+        externalPlaybackCompleted = false;
+        userPaused = false;
+        backgroundPaused = false;
+        returnPositionMs = -1;
+        pausedSeekTarget = -1;
+        lastShownSecond = -1;
+        lastShownLength = -1;
+        clearReturnFrame();
+        updateHeaderUi(getIntent());
+        if (seekBar != null) seekBar.setProgress(0);
+        if (tvTimeCurrent != null) tvTimeCurrent.setText(getString(R.string.player_time_zero));
+        if (tvTimeTotal != null) tvTimeTotal.setText(getString(R.string.player_time_zero));
+        setPlayIcon(true);
+        showControls();
+        startPlayback(false, true);
+    }
+
+    /** Return final playback position/duration/end_by to external callers
+     *  (LAMPA / TorrServe / MX Player / VLC protocol) before finishing. */
+    protected void setExternalPlaybackResult() {
+        if (!externalOpen || externalResultSet) return;
+        externalResultSet = true;
+        long pos = 0;
+        long dur = 0;
+        try {
+            if (player != null) {
+                long t = (backgroundPaused && returnPositionMs >= 0)
+                        ? returnPositionMs : player.getTime();
+                long l = player.getLength();
+                if (t > 0) pos = t;
+                if (l > 0) dur = l;
+            }
+        } catch (Exception ignored) {}
+        if (externalPlaybackCompleted && dur > 0) pos = dur;
+        setResult(RESULT_OK, ExternalStreamIntent.buildResultIntent(
+                playUri, pos, dur, externalPlaybackCompleted));
     }
 
     /** singleTop: a second open (external Open-with, or an internal

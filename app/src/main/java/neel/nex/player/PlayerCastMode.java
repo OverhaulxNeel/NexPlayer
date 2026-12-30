@@ -146,7 +146,7 @@ final class PlayerCastMode {
         seamlessBars();
         buildScreen();
         if (stateLine != null)
-            stateLine.setText("Connecting…");
+            stateLine.setText(R.string.cast_state_connecting);
         bridge.registerListener(activity, listener);
         ModuleHost.CastState s = bridge.state(activity);
         if (s != null) onState(s);
@@ -171,8 +171,8 @@ final class PlayerCastMode {
                     && !"buffering".equals(s.stage))) {
                 stateLine.setText(s != null
                         && !s.error.isEmpty()
-                        ? firstLine(s.error) + " — tap Retry"
-                        : "Couldn't start on the TV — tap Retry");
+                        ? activity.getString(R.string.cast_error_retry, firstLine(s.error))
+                        : activity.getString(R.string.cast_start_failed_retry));
                 main.removeCallbacks(dimRunnable);
                 wake();
                 return;
@@ -217,9 +217,9 @@ final class PlayerCastMode {
         if (root == null || stateLine == null
                 || playPause == null) return;
         String device = s.deviceName.isEmpty()
-                ? "TV" : s.deviceName;
+                ? activity.getString(R.string.cast_tv_default) : s.deviceName;
         stateLine.setText(CastLiveState.controllerLine(
-                s.stage, device,
+                activity, s.stage, device,
                 s.error.isEmpty() ? "" : firstLine(s.error)));
         CastIconChunk.applyStage(s.stage, castIcon, castGlyph,
                 castSurface, glyphSurface); // thick b/w/orangish
@@ -255,7 +255,7 @@ final class PlayerCastMode {
             CastLiveState.Decision d) {
         if (playPause == null) return;
         playPause.setContentDescription(
-                CastLiveState.label(stage));
+                CastLiveState.label(activity, stage));
         if (d.changed)
             PlayerCastUi.animatePlayPause(
                     playPause, d.playing, d.animate);
@@ -290,11 +290,12 @@ final class PlayerCastMode {
 
     private void updateTimes(long posMs, long durMs) {
         if (posLabel != null)
-            posLabel.setText(fmt(posMs) + " played");
+            posLabel.setText(activity.getString(R.string.cast_played_time, fmt(posMs)));
         if (totalLabel != null)
-            totalLabel.setText(fmt(durMs) + " total");
+            totalLabel.setText(activity.getString(R.string.cast_total_time, fmt(durMs)));
         if (remainLabel != null)
-            remainLabel.setText(remaining(posMs, durMs));
+            remainLabel.setText(activity.getString(R.string.cast_left_time,
+                    durMs <= 0 ? "0:00" : fmt(Math.max(0, durMs - posMs))));
     }
 
     /** Save the latest cast position now (pause/destroy). */
@@ -434,7 +435,7 @@ final class PlayerCastMode {
         target = Math.max(0, target);
         if (!bridge.seek(activity, target))
             Toast.makeText(activity,
-                    "Seek is not available yet",
+                    R.string.cast_seek_unavailable,
                     Toast.LENGTH_SHORT).show();
     }
 
@@ -472,10 +473,10 @@ final class PlayerCastMode {
             i.deriveBitrates();
         }
         if (i == null || i.isEmpty()) {
-            info.setText("Reading file information…");
+            info.setText(R.string.cast_reading_info);
             return;
         }
-        info.setText(i.rows());
+        info.setText(i.rows(activity));
     }
 
     /** True when this exact file is already casting, so
@@ -499,13 +500,13 @@ final class PlayerCastMode {
         // local optimistic stage (6.0.2).
         String stage = state.stage;
         String device = state.deviceName.isEmpty()
-                ? "TV" : state.deviceName;
+                ? activity.getString(R.string.cast_tv_default) : state.deviceName;
         switch (stage) {
             case "playing": case "buffering":
                 // Instant flip on touch; loaded snapshot
                 // after the command confirms/corrects.
                 if (stateLine != null) stateLine.setText(
-                        "Paused on " + device);
+                        activity.getString(R.string.cast_state_paused_on, device));
                 renderPlayPauseTarget(false, "paused");
                 wake();
                 bridge.pause(activity);
@@ -513,7 +514,7 @@ final class PlayerCastMode {
                 break;
             case "paused":
                 if (stateLine != null) stateLine.setText(
-                        "Playing on " + device);
+                        activity.getString(R.string.cast_state_playing_on, device));
                 renderPlayPauseTarget(true, "playing");
                 bridge.play(activity);
                 resync();
@@ -541,7 +542,7 @@ final class PlayerCastMode {
                 bridge.audioTracks(activity);
         if (tracks == null || tracks.isEmpty()) {
             Toast.makeText(activity,
-                    "Audio tracks are not available yet",
+                    R.string.cast_audio_unavailable,
                     Toast.LENGTH_SHORT).show();
             return;
         }
@@ -550,11 +551,11 @@ final class PlayerCastMode {
         for (int i = 0; i < tracks.size(); i++) {
             CastBridge.AudioTrack t = tracks.get(i);
             names[i] = t.name == null || t.name.trim().isEmpty()
-                    ? "Track " + (i + 1) : t.name;
+                    ? activity.getString(R.string.cast_track_n, i + 1) : t.name;
             if (t.current) checked = i;
         }
         new AlertDialog.Builder(activity)
-                .setTitle("Audio")
+                .setTitle(R.string.cast_audio_title)
                 .setSingleChoiceItems(names, checked,
                         (dialog, which) -> {
                             dialog.dismiss();
@@ -564,7 +565,7 @@ final class PlayerCastMode {
                                     tracks.get(which).id);
                             if (!ok)
                                 Toast.makeText(activity,
-                                        "Couldn't switch audio track",
+                                        R.string.cast_audio_switch_failed,
                                         Toast.LENGTH_SHORT).show();
                         })
                 .setNegativeButton(android.R.string.cancel, null)
@@ -574,13 +575,11 @@ final class PlayerCastMode {
 
     /** Honest, like VLC: no subtitle switching while casting. */
     private void showSubtitleNote() {
-        String message = subtitle == null || subtitle.isEmpty()
-                ? "Subtitles not yet supported while casting"
-                : "Subtitles not yet supported while casting. "
-                        + "The same-name .vtt subtitle was sent "
-                        + "when playback started.";
+        String message = activity.getString(subtitle == null || subtitle.isEmpty()
+                ? R.string.cast_subtitles_unsupported
+                : R.string.cast_subtitles_unsupported_vtt);
         new AlertDialog.Builder(activity)
-                .setTitle("Subtitles")
+                .setTitle(R.string.cast_subtitles_title)
                 .setMessage(message)
                 .setPositiveButton(android.R.string.ok, null)
                 .setOnDismissListener(d -> poke())

@@ -31,7 +31,7 @@ final class RemoteHeaderChunk {
         b.setScaleType(
                 android.widget.ImageView.ScaleType.FIT_CENTER);
         b.setImageResource(R.drawable.ic_remote);
-        b.setContentDescription("TV Remote");
+        b.setContentDescription(a.getString(R.string.remote_title));
         b.setOnClickListener(v -> a.startActivity(
                 new Intent(a, RemoteActivity.class)));
         refresh(a, b, onPlayer);

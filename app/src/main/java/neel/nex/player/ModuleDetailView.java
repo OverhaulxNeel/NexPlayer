@@ -49,13 +49,13 @@ final class ModuleDetailView {
         root.setPadding(0, dp(a, 8), 0, dp(a, 16));
 
         TextView back = new TextView(a);
-        back.setText("‹  Modules");
+        back.setText(R.string.module_detail_back);
         back.setTextSize(15);
         back.setTextColor(Themes.color(a, R.attr.nexAccentInk));
         back.setPadding(0, dp(a, 8), dp(a, 16), dp(a, 8));
         back.setClickable(true);
         back.setFocusable(true);
-        back.setContentDescription("Back to modules");
+        back.setContentDescription(a.getString(R.string.module_detail_back_desc));
         back.setOnClickListener(v -> actions.back());
         root.addView(back);
 
@@ -82,9 +82,9 @@ final class ModuleDetailView {
         titles.addView(name);
         TextView meta = new TextView(a);
         meta.setText(l.official
-                ? "NexPlayer · Official\nVersion " + l.manifest.version
-                : l.manifest.author + " · Community\nVersion "
-                        + l.manifest.version);
+                ? a.getString(R.string.module_detail_meta_official, l.manifest.version)
+                : a.getString(R.string.module_detail_meta_community,
+                        l.manifest.author, l.manifest.version));
         meta.setTextSize(13);
         meta.setTextColor(text2);
         meta.setLineSpacing(0, 1.2f);
@@ -94,8 +94,7 @@ final class ModuleDetailView {
 
         if (!l.official) {
             TextView warn = new TextView(a);
-            warn.setText("Community module — not verified by NexPlayer. "
-                    + "It runs code inside NexPlayer.");
+            warn.setText(R.string.module_detail_community_warn);
             warn.setTextSize(13);
             warn.setTextColor(text2);
             LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(
@@ -107,7 +106,7 @@ final class ModuleDetailView {
         }
 
         TextView open = new TextView(a);
-        open.setText("Open " + l.manifest.name);
+        open.setText(a.getString(R.string.module_detail_open, l.manifest.name));
         open.setTextSize(16);
         open.setTypeface(Typeface.DEFAULT_BOLD);
         open.setTextColor(Themes.color(a, R.attr.nexOnAccent));
@@ -142,7 +141,9 @@ final class ModuleDetailView {
         if (hasFeatures || hasSettings) {
             root.addView(divider(a, 24));
             TextView label = new TextView(a);
-            label.setText(hasSettings && !hasFeatures ? "SETTINGS" : "FEATURES");
+            label.setText(hasSettings && !hasFeatures
+                    ? R.string.module_detail_settings_head
+                    : R.string.module_detail_features_head);
             label.setTextSize(12);
             label.setTypeface(Typeface.DEFAULT_BOLD);
             label.setTextColor(text2);
@@ -183,13 +184,13 @@ final class ModuleDetailView {
 
         root.addView(divider(a, 24));
         TextView delete = new TextView(a);
-        delete.setText("Delete module");
+        delete.setText(R.string.module_detail_delete);
         delete.setTextSize(16);
         delete.setTextColor(a.getColor(R.color.nex_red));
         delete.setPadding(0, dp(a, 16), dp(a, 16), dp(a, 16));
         delete.setClickable(true);
         delete.setFocusable(true);
-        delete.setContentDescription("Delete " + l.manifest.name + " module");
+        delete.setContentDescription(a.getString(R.string.module_detail_delete_desc, l.manifest.name));
         delete.setOnClickListener(v -> actions.delete(l));
         root.addView(delete);
         return root;

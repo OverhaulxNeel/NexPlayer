@@ -35,7 +35,7 @@
         <ImageButton android:id="@+id/btnCast" style="@style/NexIconButton"
             android:src="@drawable/ic_cast_normal"
             app:tint="@null"
-            android:contentDescription="Cast to TV"
+            android:contentDescription="@string/cast_to_tv"
             android:visibility="gone"/>
         <ImageButton android:id="@+id/btnSearch" style="@style/NexIconButton"
             android:src="@drawable/ic_search" android:contentDescription="@string/browser_search_videos"
@@ -50,7 +50,7 @@
         <ImageButton android:id="@+id/btnRemote" style="@style/NexIconButton"
             android:layout_gravity="center_vertical"
             android:src="@drawable/ic_remote"
-            android:contentDescription="TV Remote"
+            android:contentDescription="@string/remote_title"
             android:visibility="invisible"/>
     </LinearLayout>
 

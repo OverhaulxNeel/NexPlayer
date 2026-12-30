@@ -42,7 +42,7 @@ final class CastErrorUiChunk {
             if (clipboard == null) return false;
             clipboard.setPrimaryClip(SecUtil.sensitiveClip(
                     "Cast error", err));
-            Toast.makeText(activity, "Error copied",
+            Toast.makeText(activity, R.string.cast_error_copied,
                     Toast.LENGTH_SHORT).show();
             return true;
         });

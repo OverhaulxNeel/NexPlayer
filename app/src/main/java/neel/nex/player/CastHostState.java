@@ -356,13 +356,14 @@ final class CastHostState {
         if (host == null || app == null) return;
         if (!isEnabled(app)) return; // dormant
         if (search != null) search.stop();
-        status = "Searching for TVs on this Wi-Fi…";
+        status = a != null ? a.getString(R.string.cast_searching_wifi)
+                : app.getString(R.string.cast_searching_wifi);
         log.add("discovery start engine=vlc-renderer");
         search = host.castStartDiscovery(app, castListener);
         main.postDelayed(() -> {
             if (search != null && devices.isEmpty()
                     && !hasSession()) {
-                status = CastUtil.NO_DEVICE_GUIDE;
+                status = app.getString(R.string.cast_no_device_guide);
                 refreshUi();
             }
         }, 10000);
@@ -396,7 +397,9 @@ final class CastHostState {
         selected = device;
         userStopping = false;
         selecting = true;
-        status = "Connected to renderer '" + device.name + "'";
+        status = a != null
+                ? a.getString(R.string.cast_state_connected_renderer, device.name)
+                : "Connected to renderer '" + device.name + "'";
         log.add("select " + device.name
                 + " type=" + CastUtil.nz(device.type)
                 + " engine=vlc-renderer");
@@ -406,12 +409,14 @@ final class CastHostState {
         if (!connectOk) {
             selecting = false;
             selected = null;
-            status = "That TV is no longer found. Search again.";
+            status = a != null ? a.getString(R.string.cast_tv_not_found)
+                    : "That TV is no longer found. Search again.";
             toast(a, status);
         } else {
             // VLC casting_connected_renderer, exact wording.
-            toast(a, "Connected to renderer '"
-                    + device.name + "'");
+            toast(a, a != null
+                    ? a.getString(R.string.cast_state_connected_renderer, device.name)
+                    : "Connected to renderer '" + device.name + "'");
         }
         CastRemote.selectWatchdog(this, device);
         refreshUi();
@@ -441,12 +446,17 @@ final class CastHostState {
         detailLine = "";
         lastRequest = "STOP";
         selected = null;
-        status = "Disconnected from renderer '" + name
-                + "'. Files play on this phone again.";
+        Activity act = lastActivity.get();
+        Context ctx = act != null ? act : app;
+        status = ctx != null
+                ? ctx.getString(R.string.cast_disconnected_local, name)
+                : "Disconnected from renderer '" + name
+                        + "'. Files play on this phone again.";
         // VLC shows no disconnect message; this Toast is
         // the one kept deviation (explicit user request).
-        toast(lastActivity.get(),
-                "Disconnected from renderer '" + name + "'");
+        toast(act, ctx != null
+                ? ctx.getString(R.string.cast_disconnected_renderer, name)
+                : "Disconnected from renderer '" + name + "'");
         CastNotify.stop(app);
         CastNotify.clear();
         refreshUi();
@@ -468,7 +478,7 @@ final class CastHostState {
         // API 33+), same as Browser diagnostics.
         clipboard.setPrimaryClip(SecUtil.sensitiveClip(
                 "Cast diagnostics", log.copyText()));
-        status = "Diagnostics copied.";
+        status = a.getString(R.string.cast_diag_copied);
         refreshUi();
     }
 
@@ -491,9 +501,7 @@ final class CastHostState {
         FrameLayout v = CastScreen.create(a, s.host, s);
         s.screen = new WeakReference<>(v);
         if (!isEnabled(a)) {
-            s.status = "Cast is off. Turn on \"Cast icon on "
-                    + "Home\" in this module's features to "
-                    + "use it.";
+            s.status = a.getString(R.string.cast_off_note);
             s.refreshUi();
         } else if (s.devices.isEmpty() && !s.hasSession()) {
             s.discover(a);

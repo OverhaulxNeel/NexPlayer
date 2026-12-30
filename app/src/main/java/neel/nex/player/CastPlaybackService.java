@@ -344,21 +344,21 @@ public class CastPlaybackService extends Service {
     private String stateLine() {
         String device = state == null
                 || state.deviceName.isEmpty()
-                ? "TV" : state.deviceName;
-        if (state == null) return "Connecting…";
+                ? getString(R.string.cast_tv_default) : state.deviceName;
+        if (state == null) return getString(R.string.cast_state_connecting);
         switch (state.stage) {
             case "loading":
-                return "Connecting to " + device + "…";
+                return getString(R.string.cast_state_connecting_to, device);
             case "buffering":
-                return "Buffering on " + device + "…";
+                return getString(R.string.cast_state_buffering_on, device);
             case "playing":
-                return "Playing on " + device;
+                return getString(R.string.cast_state_playing_on, device);
             case "paused":
-                return "Paused on " + device;
+                return getString(R.string.cast_state_paused_on, device);
             case "selected":
-                return "Connected to " + device;
+                return getString(R.string.cast_state_connected_to, device);
             default:
-                return "Casting to " + device;
+                return getString(R.string.cast_state_casting_to, device);
         }
     }
 
@@ -428,7 +428,7 @@ public class CastPlaybackService extends Service {
                     .addCustomAction(
                         new PlaybackStateCompat.CustomAction
                                 .Builder(CUSTOM_OUTPUT,
-                                        "Output",
+                                        getString(R.string.cast_notif_output),
                                         R.drawable.ic_cast_connected)
                                 .build())
                     // Position + speed: the system extrapolates
@@ -460,7 +460,7 @@ public class CastPlaybackService extends Service {
 
     private String displayTitle() {
         return title == null || title.isEmpty()
-                ? "Cast" : title;
+                ? getString(R.string.cast_name) : title;
     }
 
     private PendingIntent serviceAction(String action,
@@ -515,18 +515,18 @@ public class CastPlaybackService extends Service {
                         NotificationCompat.CATEGORY_TRANSPORT)
                 .setVisibility(
                         NotificationCompat.VISIBILITY_PUBLIC)
-                .addAction(R.drawable.ic_rewind, "Back 10 seconds",
+                .addAction(R.drawable.ic_rewind, getString(R.string.player_back_seconds, 10),
                         serviceAction(ACTION_REWIND, 4721))
                 .addAction(playing ? R.drawable.ic_pause
                                 : R.drawable.ic_play,
-                        CastLiveState.notificationLabel(
+                        CastLiveState.notificationLabel(this,
                                 state == null ? ""
                                         : state.stage),
                         serviceAction(ACTION_TOGGLE, 4722))
                 .addAction(R.drawable.ic_forward,
-                        "Forward 10 seconds",
+                        getString(R.string.player_forward_seconds, 10),
                         serviceAction(ACTION_FORWARD, 4723))
-                .addAction(R.drawable.ic_cast_connected, "Output",
+                .addAction(R.drawable.ic_cast_connected, getString(R.string.cast_notif_output),
                         outputIntent())
                 .setStyle(new MediaStyle()
                         .setMediaSession(session == null ? null
@@ -557,10 +557,10 @@ public class CastPlaybackService extends Service {
         if (Build.VERSION.SDK_INT
                 >= Build.VERSION_CODES.O) {
             NotificationChannel ch = new NotificationChannel(
-                    CHANNEL_ID, "Cast playback",
+                    CHANNEL_ID, getString(R.string.cast_notif_channel),
                     NotificationManager.IMPORTANCE_LOW);
             ch.setDescription(
-                    "Controls while a file plays on the TV");
+                    getString(R.string.cast_notif_channel_desc));
             ch.setShowBadge(false);
             NotificationManager nm = (NotificationManager)
                     getSystemService(

@@ -1,5 +1,7 @@
 package neel.nex.player;
 
+import android.content.Context;
+
 import java.util.Locale;
 
 /** Cast file/network information for the portrait cast
@@ -167,6 +169,34 @@ final class CastInfo {
                 && overallBitrateBps > audioBitrateBps)
             videoBitrateBps =
                     overallBitrateBps - audioBitrateBps;
+    }
+
+    String rows(Context ctx) {
+        if (ctx == null) return rows();
+        StringBuilder b = new StringBuilder();
+        if (!format.isEmpty()) row(b, ctx.getString(R.string.cast_info_format), format);
+        if (durationMs > 0)
+            row(b, ctx.getString(R.string.cast_info_duration), duration(durationMs));
+        if (!videoCodec.isEmpty())
+            row(b, ctx.getString(R.string.cast_info_video), cleanCodec(videoCodec));
+        if (width > 0 && height > 0)
+            row(b, ctx.getString(R.string.cast_info_resolution), resolution(width, height));
+        if (fps > 0) row(b, ctx.getString(R.string.cast_info_frame_rate), fps(fps));
+        if (videoBitrateBps > 0)
+            row(b, ctx.getString(R.string.cast_info_video_bitrate), bitrate(videoBitrateBps));
+        if (!audioCodec.isEmpty()) {
+            String audio = cleanCodec(audioCodec)
+                    + (audioChannels > 0
+                            ? " · " + ctx.getString(R.string.cast_info_ch, audioChannels) : "")
+                    + (audioRateHz > 0
+                            ? " · " + trimRate(audioRateHz) : "");
+            row(b, ctx.getString(R.string.cast_info_audio), audio);
+        }
+        if (audioBitrateBps > 0)
+            row(b, ctx.getString(R.string.cast_info_audio_bitrate), bitrate(audioBitrateBps));
+        if (sendBytesPerSec >= 0)
+            row(b, ctx.getString(R.string.cast_info_sending), speed(sendBytesPerSec));
+        return b.toString().trim();
     }
 
     /** Professional info rows; unknown rows omitted. */

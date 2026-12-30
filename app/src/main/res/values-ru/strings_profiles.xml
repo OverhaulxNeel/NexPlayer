@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_running">Профиль «%1$s»</string>
+    <string name="profile_end_desc">Выйти из профиля</string>
+    <string name="profile_end_title">Выйти из профиля?</string>
+    <string name="profile_end_button">Выйти</string>
+    <string name="profile_use_pin">Ввести PIN</string>
+    <string name="profile_pin_new">Придумайте PIN-код</string>
+    <string name="profile_pin_repeat">Повторите PIN-код</string>
+    <string name="profile_pin_current">Текущий PIN-код</string>
+    <string name="profile_pin_hint">От %1$d до %2$d цифр</string>
+    <string name="profile_pin_warning">Не забудьте PIN-код. Если профиль активен и PIN утерян, выйти можно только полным сбросом данных NexPlayer — это также удалит файлы в Vault.</string>
+    <string name="profile_pin_wrong">Неверный PIN-код</string>
+    <string name="profile_pin_failed">Не удалось сохранить PIN-код</string>
+    <string name="profile_next">Далее</string>
+    <string name="profile_save">Сохранить</string>
+    <string name="profile_blocked">Недоступно в этом профиле</string>
+    <plurals name="profile_wait_s">
+        <item quantity="one">Слишком много неверных попыток. Повторите через %1$d секунду.</item>
+        <item quantity="few">Слишком много неверных попыток. Повторите через %1$d секунды.</item>
+        <item quantity="many">Слишком много неверных попыток. Повторите через %1$d секунд.</item>
+        <item quantity="other">Слишком много неверных попыток. Повторите через %1$d секунд.</item>
+    </plurals>
+    <plurals name="profile_wait_m">
+        <item quantity="one">Слишком много неверных попыток. Повторите через %1$d минуту.</item>
+        <item quantity="few">Слишком много неверных попыток. Повторите через %1$d минуты.</item>
+        <item quantity="many">Слишком много неверных попыток. Повторите через %1$d минут.</item>
+        <item quantity="other">Слишком много неверных попыток. Повторите через %1$d минут.</item>
+    </plurals>
+</resources>

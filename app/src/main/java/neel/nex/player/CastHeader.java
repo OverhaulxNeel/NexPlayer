@@ -106,9 +106,8 @@ final class CastHeader {
             CastIconChunk.apply(button, connected, surface);
         }
         button.setContentDescription(connected
-                ? "Casting to " + CastHostState.get().deviceName()
-                        + " — tap for Displays"
-                : "Cast to TV");
+                ? activity.getString(R.string.cast_casting_to_tap, CastHostState.get().deviceName())
+                : activity.getString(R.string.cast_to_tv));
         button.setVisibility(View.VISIBLE);
     }
 

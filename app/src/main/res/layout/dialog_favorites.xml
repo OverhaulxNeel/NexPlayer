@@ -36,13 +36,13 @@
             android:layout_width="28dp"
             android:layout_height="28dp"
             android:src="@drawable/ic_star" app:tint="?attr/nexAccentFg"
-            android:contentDescription="Favorites" />
+            android:contentDescription="@string/section_favorite" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
-            android:text="Favorites"
+            android:text="@string/section_favorite"
             android:textSize="20sp"
             android:textStyle="bold"
             android:textColor="?attr/nexText" />
@@ -79,7 +79,7 @@
         android:layout_height="52dp"
         android:layout_marginTop="12dp"
         android:background="@drawable/btn_muted" android:foreground="@drawable/ripple_r999"
-        android:text="Cancel"
+        android:text="@string/browser_cancel"
         android:textColor="?attr/nexText"
         android:textSize="16sp"
         android:textStyle="bold"

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_modules">Модули</string>
+    <string name="settings_modules_tab">Вкладка «Модули»</string>
+    <string name="settings_modules_tab_note">Показывать «Модули» на нижней панели</string>
+    <string name="modules_title">Модули</string>
+    <string name="modules_subtitle">Установленные .nx-модули</string>
+    <string name="modules_empty">Модули не установлены.\nНажмите «Установить модуль», чтобы добавить файл .nx.</string>
+    <string name="module_add">Установить модуль</string>
+    <string name="module_add_desc">Установить модуль из файла .nx</string>
+    <string name="module_visit_repo">Репозиторий</string>
+</resources>

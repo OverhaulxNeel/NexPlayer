@@ -67,9 +67,11 @@ public class SecurityGuardTest {
         assertTrue(src.contains("download cancelled"));
         assertTrue(src.contains("got > MAX_APK_BYTES"));
         assertTrue(src.contains("identityText(activity, info, staging)"));
-        assertTrue(src.contains("Install this APK?"));
+        assertTrue(src.contains("R.string.apk_install_this_title"));
+        assertTrue(read("src/main/res/values/strings_extra.xml")
+                .contains(">Install this APK?<"));
         // Public copy only after the identity confirm.
-        assertTrue(src.indexOf("Install this APK?")
+        assertTrue(src.indexOf("R.string.apk_install_this_title")
                 < src.indexOf("publishToDownloads(activity, fStaging)"));
     }
 

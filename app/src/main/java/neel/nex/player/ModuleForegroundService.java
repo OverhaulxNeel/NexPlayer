@@ -329,8 +329,8 @@ public class ModuleForegroundService extends Service {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 && notifications.getNotificationChannel(CHANNEL_ID) == null) {
             NotificationChannel ch = new NotificationChannel(CHANNEL_ID,
-                    "Module services", NotificationManager.IMPORTANCE_LOW);
-            ch.setDescription("Running NexPlayer modules (e.g. SMB Server)");
+                    getString(R.string.module_svc_channel), NotificationManager.IMPORTANCE_LOW);
+            ch.setDescription(getString(R.string.module_svc_channel_desc));
             ch.setShowBadge(false);
             notifications.createNotificationChannel(ch);
         }
@@ -407,7 +407,7 @@ public class ModuleForegroundService extends Service {
                 this, s.notifId + 1, stop, flags);
         return new NotificationCompat.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_server)
-                .setContentTitle(s.title == null ? "Module running" : s.title)
+                .setContentTitle(s.title == null ? getString(R.string.module_svc_running) : s.title)
                 .setContentText(s.text == null ? "" : s.text)
                 .setStyle(new NotificationCompat.BigTextStyle()
                         .bigText(s.text == null ? "" : s.text))
@@ -415,7 +415,7 @@ public class ModuleForegroundService extends Service {
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
                 .setShowWhen(false)
-                .addAction(R.drawable.ic_stop, "Stop", stopPi)
+                .addAction(R.drawable.ic_stop, getString(R.string.module_svc_stop), stopPi)
                 .build();
     }
 }

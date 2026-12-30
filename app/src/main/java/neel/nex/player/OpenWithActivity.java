@@ -6,25 +6,18 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Toast;
 
-import java.util.Locale;
-
-/** H2: the ONLY exported player entry point. Other apps hand
- *  NexPlayer a video/audio file here via ACTION_VIEW with a
- *  content:// or file:// URI. This trampoline validates the
- *  scheme, routes by MIME type / extension, and forwards ONLY
- *  the data URI + type + read grant to the (non-exported)
- *  PlayerActivity / AudioPlayerActivity. Internal extras
- *  (smb_user, smb_pass, subtitles, queue, folder…) supplied by
- *  another app are stripped — never forwarded. */
+/** H2: the ONLY exported player entry point. Other apps (file
+ *  managers, galleries, LAMPA, TorrServe, IPTV/streaming apps) hand
+ *  NexPlayer a local or network media URI here via ACTION_VIEW.
+ *  This trampoline validates the scheme, routes by MIME type /
+ *  extension, and forwards ONLY the data URI + type + read grant
+ *  (and FLAG_ACTIVITY_FORWARD_RESULT so callers like LAMPA receive
+ *  playback position/duration on exit) to the non-exported
+ *  PlayerActivity / AudioPlayerActivity. Internal extras (smb_user,
+ *  smb_pass, vault, folder…) supplied by another app are never
+ *  forwarded; safe external stream metadata goes through
+ *  ExternalStreamIntent's allowlisted handoff. */
 public class OpenWithActivity extends Activity {
-
-    private static final String[] AUDIO_EXT = {
-            "mp3", "flac", "wav", "ogg", "oga", "m4a", "aac", "opus",
-            "wma", "amr", "mid", "midi", "aif", "aiff", "ape", "mpc"};
-    private static final String[] VIDEO_EXT = {
-            "mp4", "mkv", "avi", "mov", "wmv", "flv", "webm", "m4v",
-            "3gp", "3gpp", "ts", "m2ts", "mts", "vob", "mpg", "mpeg",
-            "ogv", "f4v", "rm", "rmvb", "asf", "divx"};
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -58,7 +51,14 @@ public class OpenWithActivity extends Activity {
             }
             Uri data = in.getData();
             String scheme = data.getScheme();
-            if (!"content".equals(scheme) && !"file".equals(scheme)) {
+            boolean isLocal = "content".equals(scheme) || "file".equals(scheme);
+            boolean isNet = ExternalStreamIntent.isNetworkScheme(scheme);
+            if (!isLocal && !isNet) {
+                refuse();
+                return;
+            }
+            if (isNet && !ExternalStreamIntent.isValidNetworkUri(
+                    data.toString(), scheme, data.getHost())) {
                 refuse();
                 return;
             }
@@ -71,10 +71,18 @@ public class OpenWithActivity extends Activity {
                     ? AudioPlayerActivity.class : PlayerActivity.class);
             out.setAction(Intent.ACTION_VIEW);
             out.setDataAndType(data, in.getType());
-            out.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            if ((in.getFlags()
-                    & Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION) != 0) {
-                out.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+            if ("content".equals(scheme)) {
+                out.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                if ((in.getFlags()
+                        & Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION) != 0) {
+                    out.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+                }
+            }
+            if (!audio) {
+                // Forward startActivityForResult back to callers like LAMPA/TorrServe.
+                out.addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT);
+                ExternalStreamIntent.stash(data.toString(),
+                        ExternalStreamIntent.parse(in, data));
             }
             // Deliberately NO extras, NO ClipData copied from `in`.
             startActivity(out);
@@ -89,29 +97,16 @@ public class OpenWithActivity extends Activity {
 
     /** TRUE audio, FALSE video, null = cannot tell / not media. */
     private Boolean isAudio(Intent in, Uri data) {
+        String scheme = data.getScheme();
         String type = in.getType();
-        if (type == null || type.isEmpty() || "*/*".equals(type)) {
+        if ("content".equals(scheme)
+                && (type == null || type.isEmpty() || "*/*".equals(type))) {
             try { type = getContentResolver().getType(data); }
             catch (Exception ignored) {}
         }
-        if (type != null) {
-            String t = type.toLowerCase(Locale.US);
-            if (t.startsWith("audio/")) return Boolean.TRUE;
-            if (t.startsWith("video/")
-                    || "application/x-matroska".equals(t)
-                    || "application/ogg".equals(t)) return Boolean.FALSE;
-        }
-        String path = data.getPath();
-        String name = path == null ? "" : path.toLowerCase(Locale.US);
-        // content:// URIs often end in a document id; the display
-        // name segment is the best extension source available.
         String seg = data.getLastPathSegment();
-        if (seg != null) name = seg.toLowerCase(Locale.US);
-        for (String e : AUDIO_EXT) if (name.endsWith("." + e)) return Boolean.TRUE;
-        for (String e : VIDEO_EXT) if (name.endsWith("." + e)) return Boolean.FALSE;
-        // A declared media MIME with no usable extension already
-        // returned above; anything else is not ours to open.
-        return null;
+        if (seg == null) seg = data.getPath();
+        return ExternalStreamIntent.classify(scheme, type, seg);
     }
 
     private void refuse() {

@@ -30,7 +30,7 @@ public class ModuleScreenActivity extends ThemedActivity {
         String id = getIntent().getStringExtra(EXTRA_MODULE_ID);
         loaded = id == null ? null : ModuleLoader.byId(this, id);
         if (loaded == null) {
-            Toast.makeText(this, "Module is not installed", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.module_not_installed, Toast.LENGTH_LONG).show();
             finish();
             return;
         }
@@ -47,13 +47,13 @@ public class ModuleScreenActivity extends ThemedActivity {
         } catch (Throwable t) {
             // D3: a broken module screen must not crash the host;
             // the module stays deletable from its detail page.
-            Toast.makeText(this, "Module failed to open",
+            Toast.makeText(this, R.string.module_failed_open,
                     Toast.LENGTH_LONG).show();
             finish();
             return;
         }
         if (screen == null) {
-            Toast.makeText(this, "Module failed to open",
+            Toast.makeText(this, R.string.module_failed_open,
                     Toast.LENGTH_LONG).show();
             finish();
             return;

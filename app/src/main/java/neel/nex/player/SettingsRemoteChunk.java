@@ -23,8 +23,9 @@ import androidx.core.content.ContextCompat;
 abstract class SettingsRemoteChunk extends SettingsAdvancedChunk {
     protected static final int REQ_REMOTE_NOTIF = 3001;
 
-    /** Shared with SettingsActivity (segmented theme). */
+    /** Shared with SettingsActivity (segmented theme & app language). */
     protected abstract void wireTheme();
+    protected abstract void wireAppLanguage();
     protected abstract android.view.View valueRow(int id, int label, int note, Runnable onTap);
     protected abstract void switchRow(int id, int label, int note, boolean on,
             SettingsActivity.Toggle toggle);
@@ -47,6 +48,7 @@ abstract class SettingsRemoteChunk extends SettingsAdvancedChunk {
         setValue(R.id.rowSwitchRegular,
                 getString(R.string.remote_mode_row_value_remote));
         wireTheme();
+        wireAppLanguage();
         valueRow(R.id.rowRemotePaired, R.string.remote_mode_paired,
                 R.string.remote_mode_paired_note, new Runnable() {
             @Override public void run() { openRemotePage(); }
@@ -192,6 +194,8 @@ abstract class SettingsRemoteChunk extends SettingsAdvancedChunk {
     }
 
     protected void refreshRemote() {
+        setValue(R.id.rowAppLanguage,
+                getString(AppLanguage.labelRes(AppLanguage.current(this))));
         int paired = RemoteStoreChunk.list(this).size();
         setValue(R.id.rowRemotePaired, paired == 0
                 ? getString(R.string.remote_mode_paired_none)
